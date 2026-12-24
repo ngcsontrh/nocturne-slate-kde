@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Custom"
+      }
+    ],
+    "Category": "Environment and Weather",
+    "Description": "Standalone frosted glass weather widget with international city autocomplete dropdown (Open-Meteo, no API key)",
+    "EnabledByDefault": true,
+    "Icon": "weather-few-clouds",
+    "Id": "org.custom.nocturneglass.weather",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Glass Weather",
+    "Version": "1.0.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

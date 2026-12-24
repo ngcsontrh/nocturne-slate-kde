@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Custom"
+      }
+    ],
+    "Description": "Smoked slate frosted glass Global Theme with #00e5ff cyan accents for KDE Plasma 6.8 (Kvantum required)",
+    "Id": "org.custom.nocturneglass",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Glass",
+    "Website": ""
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

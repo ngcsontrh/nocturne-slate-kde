@@ -1,0 +1,22 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Custom"
+            }
+        ],
+        "Description": "Smoked slate frosted glass window decoration with cyan accents for Plasma 6.8",
+        "Id": "org.custom.nocturneglass",
+        "License": "GPL-3.0-or-later",
+        "Name": "Nocturne Glass"
+    },
+    "org.kde.kdecoration3": {
+        "blur": true,
+        "recommendedBorderSize": "Tiny",
+        "themes": {
+            "Nocturne Glass": {
+                "borderSize": "Tiny"
+            }
+        }
+    }
+}

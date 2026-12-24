@@ -1,0 +1,17 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Custom"
+      }
+    ],
+    "Category": "Plasma Theme",
+    "Description": "Smoked slate frosted glass Plasma style with #00e5ff cyan accents for Plasma 6.8",
+    "EnabledByDefault": true,
+    "Id": "nocturne-glass",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Glass",
+    "Version": "1.0.0"
+  },
+  "X-Plasma-API": "5.0"
+}
