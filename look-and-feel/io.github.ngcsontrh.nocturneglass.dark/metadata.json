@@ -5,10 +5,10 @@
         "Name": "Son Trinh"
       }
     ],
-    "Description": "Smoked slate frosted glass Global Theme with #00e5ff cyan accents for KDE Plasma 6.8 (Kvantum required)",
-    "Id": "io.github.ngcsontrh.nocturneglass",
+    "Description": "Smoked slate frosted glass Global Theme with #00e5ff cyan accents for KDE Plasma 6.8",
+    "Id": "io.github.ngcsontrh.nocturneglass.dark",
     "License": "GPL-3.0-or-later",
-    "Name": "Nocturne Glass",
+    "Name": "Nocturne Glass Dark",
     "Website": "https://github.com/ngcsontrh/nocturne-glass-kde"
   },
   "KPackageStructure": "Plasma/LookAndFeel"

@@ -8,9 +8,9 @@
     "Category": "Plasma Theme",
     "Description": "Smoked slate frosted glass Plasma style with #00e5ff cyan accents for Plasma 6.8",
     "EnabledByDefault": true,
-    "Id": "nocturne-glass",
+    "Id": "nocturne-glass-dark",
     "License": "GPL-3.0-or-later",
-    "Name": "Nocturne Glass",
+    "Name": "Nocturne Glass Dark",
     "Version": "1.0.0",
     "Website": "https://github.com/ngcsontrh/nocturne-glass-kde"
   },

@@ -1,14 +1,14 @@
 [kdeglobals][KDE]
-widgetStyle=kvantum
+widgetStyle=Breeze
 
 [kdeglobals][General]
-ColorScheme=NocturneGlass
+ColorScheme=NocturneGlassDark
 
 [kdeglobals][Icons]
 Theme=Papirus-Dark
 
 [plasmarc][Theme]
-name=nocturne-glass
+name=nocturne-glass-dark
 
 [kwinrc][org.kde.kdecoration2]
 library=nocturneglass

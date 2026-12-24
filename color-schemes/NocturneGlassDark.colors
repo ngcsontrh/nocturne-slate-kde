@@ -131,8 +131,8 @@ ForegroundPositive=52,211,153
 ForegroundVisited=167,139,250
 
 [General]
-ColorScheme=NocturneGlass
-Name=Nocturne Glass
+ColorScheme=NocturneGlassDark
+Name=Nocturne Glass Dark
 shadeSortColumn=true
 
 [KDE]
