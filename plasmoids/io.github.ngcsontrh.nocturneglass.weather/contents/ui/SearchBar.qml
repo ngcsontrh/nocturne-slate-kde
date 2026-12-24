@@ -30,6 +30,8 @@ RowLayout {
                 width: 14
                 height: 14
                 Layout.alignment: Qt.AlignVCenter
+                property bool lightMode: searchBar.theme.isLight
+                onLightModeChanged: requestPaint()
                 onPaint: {
                     const ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
@@ -74,6 +76,8 @@ RowLayout {
                     anchors.centerIn: parent
                     width: 10
                     height: 10
+                    property bool lightMode: searchBar.theme.isLight
+                    onLightModeChanged: requestPaint()
                     onPaint: {
                         const ctx = getContext("2d")
                         ctx.clearRect(0, 0, width, height)
@@ -102,7 +106,7 @@ RowLayout {
         width: 34
         height: 34
         radius: 8
-        color: unitMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.18) : searchBar.theme.cardBg
+        color: unitMouse.containsMouse ? searchBar.theme.accentHoverBg : searchBar.theme.cardBg
         border.width: 1
         border.color: searchBar.theme.hairline
 
@@ -127,7 +131,7 @@ RowLayout {
         width: 34
         height: 34
         radius: 8
-        color: refMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.18) : searchBar.theme.cardBg
+        color: refMouse.containsMouse ? searchBar.theme.accentHoverBg : searchBar.theme.cardBg
         border.width: 1
         border.color: searchBar.theme.hairline
 
@@ -136,6 +140,8 @@ RowLayout {
             width: 14
             height: 14
             visible: !searchBar.controller.loading
+            property bool lightMode: searchBar.theme.isLight
+            onLightModeChanged: requestPaint()
             onPaint: {
                 const ctx = getContext("2d")
                 ctx.clearRect(0, 0, width, height)

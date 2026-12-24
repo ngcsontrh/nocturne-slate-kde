@@ -33,7 +33,7 @@ Item {
             width: 26
             height: 26
             radius: 6
-            color: toggleMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.05)
+            color: toggleMouse.containsMouse ? header.theme.hoverBg : header.theme.subtleBg
             border.width: 1
             border.color: header.theme.hairline
 
@@ -42,7 +42,9 @@ Item {
                 width: 12
                 height: 12
                 property bool expandedState: header.controller.calendarExpanded
+                property bool lightMode: header.theme.isLight
                 onExpandedStateChanged: requestPaint()
+                onLightModeChanged: requestPaint()
                 onPaint: {
                     const ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)

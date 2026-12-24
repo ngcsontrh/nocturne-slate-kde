@@ -23,11 +23,11 @@ Item {
         anchors.fill: parent
         anchors.margins: 2
         radius: 7
-        color: (compactMouse.containsMouse || compact.expanded)
-            ? Qt.rgba(0.0, 0.898, 1.0, compact.expanded ? 0.16 : 0.10)
-            : "transparent"
+        color: compact.expanded
+            ? compact.theme.compactActiveBg
+            : (compactMouse.containsMouse ? compact.theme.compactHoverBg : "transparent")
         border.width: compact.expanded ? 1 : 0
-        border.color: Qt.rgba(0.0, 0.898, 1.0, 0.32)
+        border.color: compact.theme.compactBorder
     }
 
     ColumnLayout {

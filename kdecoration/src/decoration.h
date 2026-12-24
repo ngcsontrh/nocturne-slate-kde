@@ -21,6 +21,7 @@ public:
 
     bool init() override;
     void paint(QPainter *painter, const QRectF &repaintRegion) override;
+    bool isLightTheme() const;
 
 private Q_SLOTS:
     void recalculateBorders();
@@ -36,6 +37,7 @@ private:
     bool isMaximized() const;
 
     QColor titleBarColor() const;
+    QColor dividerColor() const;
     QColor outlineColor() const;
     QColor titleTextColor() const;
 

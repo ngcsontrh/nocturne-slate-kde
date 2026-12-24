@@ -18,25 +18,30 @@ if [[ "$RESET_THEME" == true ]]; then
     fi
 fi
 
-echo "[1/6] Removing Color Scheme..."
+echo "[1/6] Removing Color Schemes..."
 rm -f "$HOME/.local/share/color-schemes/NocturneGlass.colors"
+rm -f "$HOME/.local/share/color-schemes/NocturneGlassLight.colors"
 
-echo "[2/6] Removing Konsole colorscheme & profile..."
+echo "[2/6] Removing Konsole colorschemes & profiles..."
 rm -f "$HOME/.local/share/konsole/NocturneGlass.colorscheme"
 rm -f "$HOME/.local/share/konsole/NocturneGlass.profile"
+rm -f "$HOME/.local/share/konsole/NocturneGlassLight.colorscheme"
+rm -f "$HOME/.local/share/konsole/NocturneGlassLight.profile"
 
-echo "[3/6] Removing Plasma Style, Plasmoids & Global Theme..."
+echo "[3/6] Removing Plasma Styles, Plasmoids & Global Themes..."
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass"
+rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass-light"
 rm -rf "$HOME/.local/share/plasma/look-and-feel/org.custom.nocturneglass"
 rm -rf "$HOME/.local/share/plasma/plasmoids/org.custom.nocturneglass.calendar"
 rm -rf "$HOME/.local/share/plasma/plasmoids/org.custom.nocturneglass.weather"
 rm -rf "$HOME/.local/share/plasma/look-and-feel/io.github.ngcsontrh.nocturneglass"
+rm -rf "$HOME/.local/share/plasma/look-and-feel/io.github.ngcsontrh.nocturneglass.light"
 rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneglass.calendar"
 rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneglass.weather"
 
-echo "[4/6] Removing Kvantum theme & active reference..."
-rm -rf "$HOME/.config/Kvantum/NocturneGlass"
-if [[ -f "$HOME/.config/Kvantum/kvantum.kvconfig" ]] && grep -q '^theme=NocturneGlass$' "$HOME/.config/Kvantum/kvantum.kvconfig"; then
+echo "[4/6] Removing Kvantum themes & active reference..."
+rm -rf "$HOME/.config/Kvantum/NocturneGlass" "$HOME/.config/Kvantum/NocturneGlassLight"
+if [[ -f "$HOME/.config/Kvantum/kvantum.kvconfig" ]] && grep -qE '^theme=NocturneGlass(Light)?$' "$HOME/.config/Kvantum/kvantum.kvconfig"; then
     rm -f "$HOME/.config/Kvantum/kvantum.kvconfig"
 fi
 rmdir --ignore-fail-on-non-empty "$HOME/.config/Kvantum" 2>/dev/null || true

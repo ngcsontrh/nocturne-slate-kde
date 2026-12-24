@@ -1,19 +1,21 @@
 # Nocturne Glass (KDE Plasma 6.8.4, Wayland)
 
-A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasma 6.8.4 (Wayland). **Kvantum is required** so Dolphin, System Settings, and other QtWidgets applications get translucent blurred glass backgrounds while keeping text and icons crisp.
+A **smoked slate** (Dark) and **frosted glass** (Light) theme with adaptive cyan/teal accents for KDE Plasma 6.8.4 (Wayland). **Kvantum is required** so Dolphin, System Settings, and other QtWidgets applications get translucent blurred glass backgrounds while keeping text and icons crisp. Both plasmoids and the `KDecoration3` window decoration automatically adapt to your active Dark/Light color scheme.
 
-![Nocturne Glass QML6 Preview](docs/preview.png)
+![Nocturne Glass Dark Preview](docs/preview.png)
+
+![Nocturne Glass Light Preview](docs/preview-light.png)
 
 ## Components
 
-- **Color Scheme**: `color-schemes/NocturneGlass.colors`
-- **Kvantum Theme (required)**: `kvantum/NocturneGlass/` (`NocturneGlass.svg`, `NocturneGlass.kvconfig`, `NocturneGlass.colors`)
-- **Plasma Style (SVG)**: `plasma-style/nocturne-glass/` (vertical panel, popups, Windows 11–style taskbar pill/minimized states in `tasks.svg`, `plasmoidheading.svg`, `button.svg`, `viewitem.svg`, `arrows.svg`, `calendar.svg`)
-- **Calendar Plasmoid (QML)**: `plasmoids/io.github.ngcsontrh.nocturneglass.calendar/` (standalone stacked `h:mm / M/d` vertical taskbar clock, frosted-glass calendar flyout, and **Focus** countdown timer)
-- **Weather Plasmoid (QML)**: `plasmoids/io.github.ngcsontrh.nocturneglass.weather/` (standalone widget powered by **Open-Meteo** — no API key required — featuring global city autocomplete dropdown, hourly & 5-day forecast, `°C`/`°F` toggle, persistent location, request cancellation, 10s timeouts, and offline error messages)
-- **Window Decoration (KDecoration3)**: `kdecoration/` + prebuilt `prebuilt/linux-x86_64/nocturneglass.so`
-- **Konsole**: `konsole/` (`Opacity=0.82`, `Blur=true`)
-- **Global Theme**: `look-and-feel/io.github.ngcsontrh.nocturneglass/` (`widgetStyle=kvantum`, `library=nocturneglass`)
+- **Color Schemes (Dark & Light)**: `color-schemes/NocturneGlass.colors`, `color-schemes/NocturneGlassLight.colors`
+- **Kvantum Themes (required)**: `kvantum/NocturneGlass/`, `kvantum/NocturneGlassLight/`
+- **Plasma Styles (SVG)**: `plasma-style/nocturne-glass/` (dark), `plasma-style/nocturne-glass-light/` (light)
+- **Calendar Plasmoid (QML, auto-adaptive)**: `plasmoids/io.github.ngcsontrh.nocturneglass.calendar/` (standalone stacked `h:mm / M/d` taskbar clock, frosted-glass calendar flyout, and **Focus** countdown timer — automatically adapts to dark/light system color schemes via `Kirigami.Theme`)
+- **Weather Plasmoid (QML, auto-adaptive)**: `plasmoids/io.github.ngcsontrh.nocturneglass.weather/` (powered by **Open-Meteo** — no API key required — global city autocomplete, hourly & 5-day forecast, `°C`/`°F` toggle, persistent location, request cancellation, 10s timeouts, offline error messages, and automatic dark/light adaptation)
+- **Window Decoration (KDecoration3, auto-adaptive)**: `kdecoration/` + prebuilt `prebuilt/linux-x86_64/nocturneglass.so` (automatically adapts titlebar, buttons, borders, and shadow to the active dark/light `QPalette`)
+- **Konsole**: `konsole/` (`NocturneGlass` & `NocturneGlassLight`, blurred translucent backgrounds)
+- **Global Themes**: `look-and-feel/io.github.ngcsontrh.nocturneglass/` (dark) & `look-and-feel/io.github.ngcsontrh.nocturneglass.light/` (light)
 
 ---
 
@@ -31,11 +33,12 @@ A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasm
    ./install-prebuilt.sh
    ```
 3. **Log out and log back in** (Wayland) so systemd loads `QT_PLUGIN_PATH` and KWin discovers the local `KDecoration3` plugin.
-4. Apply the theme:
+4. Apply the theme (Dark or Light):
    ```bash
-   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass
+   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass        # Dark
+   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass.light  # Light
    ```
-   *(Or select **Nocturne Glass** in **System Settings → Colors & Themes → Global Theme**.)*
+   *(Or select **Nocturne Glass** / **Nocturne Glass Light** in **System Settings → Colors & Themes → Global Theme**. For QtWidgets apps in light mode, select `NocturneGlassLight` in **Kvantum Manager**.)*
 5. Add widgets to your panel: right-click the panel → **Add or Manage Widgets…** → drag **Nocturne Glass Calendar** and **Nocturne Glass Weather** onto the taskbar.
 6. *(Optional)* Recommended icons and Konsole font:
    ```bash

@@ -44,7 +44,7 @@ Rectangle {
                 width: dropCol.width
                 height: 42
                 radius: 7
-                color: itemMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.16) : "transparent"
+                color: itemMouse.containsMouse ? dropdown.theme.dropdownHoverBg : "transparent"
 
                 RowLayout {
                     anchors.fill: parent

@@ -8,6 +8,7 @@
 #include <QFontMetricsF>
 #include <QMarginsF>
 #include <QPainterPath>
+#include <QPalette>
 #include <QRegion>
 
 namespace NocturneGlass
@@ -67,6 +68,10 @@ bool Decoration::init()
         update();
     });
     connect(c, &KDecoration3::DecoratedWindow::captionChanged, this, [this]() { update(); });
+    connect(c, &KDecoration3::DecoratedWindow::paletteChanged, this, [this]() {
+        updateShadow();
+        update();
+    });
 
     connect(settings().get(), &KDecoration3::DecorationSettings::fontChanged, this, [this]() {
         recalculateBorders();
@@ -88,6 +93,11 @@ bool Decoration::init()
 bool Decoration::isMaximized() const
 {
     return window() && window()->isMaximized();
+}
+
+bool Decoration::isLightTheme() const
+{
+    return window() && window()->palette().color(QPalette::Window).lightnessF() > 0.5;
 }
 
 int Decoration::titleBarHeight() const
@@ -126,13 +136,29 @@ qreal Decoration::cornerRadius() const
 QColor Decoration::titleBarColor() const
 {
     const bool active = window() && window()->isActive();
+    if (isLightTheme()) {
+        // Frosted cool-white translucent glass
+        return active ? QColor(244, 247, 251, 214) : QColor(234, 239, 245, 196);
+    }
     // Smoked cool-slate translucent glass
     return active ? QColor(30, 36, 45, 206) : QColor(24, 28, 35, 186);
+}
+
+QColor Decoration::dividerColor() const
+{
+    const bool active = window() && window()->isActive();
+    if (isLightTheme()) {
+        return QColor(15, 23, 42, active ? 24 : 14);
+    }
+    return QColor(255, 255, 255, active ? 26 : 14);
 }
 
 QColor Decoration::outlineColor() const
 {
     const bool active = window() && window()->isActive();
+    if (isLightTheme()) {
+        return active ? QColor(8, 145, 178, 96) : QColor(15, 23, 42, 34);
+    }
     // Subtle #00e5ff cyan rim for active windows, neutral hairline when inactive
     return active ? QColor(0, 229, 255, 92) : QColor(255, 255, 255, 36);
 }
@@ -140,6 +166,9 @@ QColor Decoration::outlineColor() const
 QColor Decoration::titleTextColor() const
 {
     const bool active = window() && window()->isActive();
+    if (isLightTheme()) {
+        return active ? QColor(15, 23, 42) : QColor(71, 85, 105);
+    }
     return active ? QColor(238, 242, 246) : QColor(156, 167, 180);
 }
 
@@ -208,7 +237,7 @@ void Decoration::updateShadow()
     }
 
     const bool active = window() && window()->isActive();
-    setShadow(createShadow(active, cornerRadius()));
+    setShadow(createShadow(active, cornerRadius(), isLightTheme()));
 }
 
 void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
@@ -224,7 +253,7 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
     QPainterPath outerPath;
     outerPath.addRoundedRect(fullRect, r, r);
 
-    // Paint frosted navy titlebar clipped to the top strip of the rounded frame
+    // Paint frosted glass titlebar clipped to the top strip of the rounded frame
     painter->save();
     painter->setClipRect(repaintRegion);
     painter->setClipPath(outerPath, Qt::IntersectClip);
@@ -233,7 +262,7 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
     painter->fillRect(tbRect, titleBarColor());
 
     // Subtle divider line below titlebar
-    painter->setPen(QPen(QColor(255, 255, 255, window() && window()->isActive() ? 26 : 14), 1.0));
+    painter->setPen(QPen(dividerColor(), 1.0));
     painter->drawLine(QPointF(0, tbHeight - 0.5), QPointF(fullRect.width(), tbHeight - 0.5));
 
     // Side & bottom thin borders
@@ -268,7 +297,7 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
         m_rightButtons->paint(painter, repaintRegion);
     }
 
-    // 4. Crisp 1px cyan outline around the rounded window
+    // 4. Crisp 1px accent outline around the rounded window
     if (!isMaximized()) {
         painter->setPen(QPen(outlineColor(), 1.0));
         painter->setBrush(Qt::NoBrush);

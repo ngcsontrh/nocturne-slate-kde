@@ -39,14 +39,18 @@ QColor Button::foregroundColor() const
 {
     const auto *deco = qobject_cast<Decoration *>(decoration());
     const bool active = deco && deco->window() && deco->window()->isActive();
+    const bool light = deco && deco->isLightTheme();
 
     if (isHovered() || isPressed()) {
         if (type() == KDecoration3::DecorationButtonType::Close) {
-            return QColor(255, 240, 240);
+            return light ? QColor(255, 255, 255) : QColor(255, 240, 240);
         }
-        return QColor(0, 229, 255); // #00e5ff cyan highlight
+        return light ? QColor(8, 145, 178) : QColor(0, 229, 255); // Adaptive cyan highlight
     }
 
+    if (light) {
+        return active ? QColor(30, 41, 59) : QColor(100, 116, 139);
+    }
     return active ? QColor(214, 232, 250) : QColor(127, 155, 184);
 }
 
@@ -56,10 +60,16 @@ QColor Button::backgroundColor() const
         return Qt::transparent;
     }
 
+    const auto *deco = qobject_cast<Decoration *>(decoration());
+    const bool light = deco && deco->isLightTheme();
+
     if (type() == KDecoration3::DecorationButtonType::Close) {
         return isPressed() ? QColor(220, 38, 38, 220) : QColor(239, 68, 68, 175);
     }
 
+    if (light) {
+        return isPressed() ? QColor(8, 145, 178, 54) : QColor(8, 145, 178, 28);
+    }
     return isPressed() ? QColor(0, 229, 255, 70) : QColor(0, 229, 255, 34);
 }
 
@@ -122,9 +132,11 @@ void Button::paint(QPainter *painter, const QRectF & /*repaintRegion*/)
         break;
     }
     case KDecoration3::DecorationButtonType::OnAllDesktops: {
+        const auto *deco = qobject_cast<Decoration *>(decoration());
+        const bool light = deco && deco->isLightTheme();
         const qreal r = isChecked() ? 3.4 : 2.6;
         if (isChecked()) {
-            painter->setBrush(QColor(0, 229, 255, 220));
+            painter->setBrush(light ? QColor(8, 145, 178, 220) : QColor(0, 229, 255, 220));
             painter->setPen(Qt::NoPen);
         }
         painter->drawEllipse(center, r, r);

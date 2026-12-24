@@ -2,11 +2,17 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami as Kirigami
 
 PlasmoidItem {
     id: root
 
-    Theme { id: uiTheme }
+    Theme {
+        id: uiTheme
+        isLight: (0.2126 * Kirigami.Theme.backgroundColor.r
+                + 0.7152 * Kirigami.Theme.backgroundColor.g
+                + 0.0722 * Kirigami.Theme.backgroundColor.b) > 0.5
+    }
     CalendarController { id: calendarController }
 
     preferredRepresentation: compactRepresentation

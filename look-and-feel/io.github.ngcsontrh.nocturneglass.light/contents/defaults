@@ -1,0 +1,18 @@
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=NocturneGlassLight
+
+[kdeglobals][Icons]
+Theme=Papirus-Light
+
+[plasmarc][Theme]
+name=nocturne-glass-light
+
+[kwinrc][org.kde.kdecoration2]
+library=nocturneglass
+theme=Nocturne Glass
+BorderSize=Tiny
+ButtonsOnLeft=MS
+ButtonsOnRight=IAX

@@ -28,7 +28,7 @@ Item {
             width: 28
             height: 28
             radius: 6
-            color: minusMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : bar.theme.pillBg
+            color: minusMouse.containsMouse ? bar.theme.stepperHoverBg : bar.theme.pillBg
             border.width: 1
             border.color: bar.theme.hairline
             opacity: bar.controller.timerRunning ? 0.45 : 1.0
@@ -67,7 +67,7 @@ Item {
             width: 28
             height: 28
             radius: 6
-            color: plusMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : bar.theme.pillBg
+            color: plusMouse.containsMouse ? bar.theme.stepperHoverBg : bar.theme.pillBg
             border.width: 1
             border.color: bar.theme.hairline
             opacity: bar.controller.timerRunning ? 0.45 : 1.0
@@ -97,12 +97,12 @@ Item {
             Layout.preferredWidth: 88
             radius: 6
             color: bar.controller.timerRunning
-                ? Qt.rgba(0.0, 0.898, 1.0, 0.22)
-                : (focusMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.20) : bar.theme.pillBg)
+                ? bar.theme.accentActiveBg
+                : (focusMouse.containsMouse ? bar.theme.accentHoverBg : bar.theme.pillBg)
             border.width: 1
             border.color: bar.controller.timerRunning
                 ? bar.theme.accentCyan
-                : Qt.rgba(0.62, 0.82, 1.0, 0.22)
+                : bar.theme.focusBorder
 
             Row {
                 anchors.centerIn: parent
@@ -113,7 +113,9 @@ Item {
                     height: 10
                     anchors.verticalCenter: parent.verticalCenter
                     property bool runningState: bar.controller.timerRunning
+                    property bool lightMode: bar.theme.isLight
                     onRunningStateChanged: requestPaint()
+                    onLightModeChanged: requestPaint()
                     onPaint: {
                         const ctx = getContext("2d")
                         ctx.clearRect(0, 0, width, height)

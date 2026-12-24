@@ -27,12 +27,14 @@ ColumnLayout {
             width: 28
             height: 28
             radius: 6
-            color: prevMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.10) : "transparent"
+            color: prevMouse.containsMouse ? grid.theme.hoverBg : "transparent"
 
             Canvas {
                 anchors.centerIn: parent
                 width: 12
                 height: 12
+                property bool lightMode: grid.theme.isLight
+                onLightModeChanged: requestPaint()
                 onPaint: {
                     const ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
@@ -59,12 +61,14 @@ ColumnLayout {
             width: 28
             height: 28
             radius: 6
-            color: nextMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.10) : "transparent"
+            color: nextMouse.containsMouse ? grid.theme.hoverBg : "transparent"
 
             Canvas {
                 anchors.centerIn: parent
                 width: 12
                 height: 12
+                property bool lightMode: grid.theme.isLight
+                onLightModeChanged: requestPaint()
                 onPaint: {
                     const ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
@@ -92,6 +96,7 @@ ColumnLayout {
     GridLayout {
         Layout.fillWidth: true
         columns: 7
+        uniformCellWidths: true
         rowSpacing: 4
         columnSpacing: 0
 
@@ -114,6 +119,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         columns: 7
+        uniformCellWidths: true
         rowSpacing: 2
         columnSpacing: 0
 
@@ -132,7 +138,7 @@ ColumnLayout {
                     anchors.centerIn: parent
                     color: modelData.isToday
                         ? grid.theme.accentCyan
-                        : (dayMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.08) : "transparent")
+                        : (dayMouse.containsMouse ? grid.theme.dayHoverBg : "transparent")
                 }
 
                 PlasmaComponents.Label {
