@@ -42,13 +42,6 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
 fi
 
 echo "[5/5] Building and installing KDecoration3 plugin locally (~/.local, no sudo)..."
-BUILD_DIR="$ROOT_DIR/kdecoration/build"
-cmake -S "$ROOT_DIR/kdecoration" -B "$BUILD_DIR" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX="$HOME/.local"
-cmake --build "$BUILD_DIR" -j"$(nproc)"
-cmake --install "$BUILD_DIR"
-
 if [[ -d /usr/lib64/qt6/plugins ]]; then
     LOCAL_PLUGIN_ROOT="$HOME/.local/lib64/qt6/plugins"
     SYS_PLUGIN_ROOT="/usr/lib64/qt6/plugins"
@@ -56,6 +49,14 @@ else
     LOCAL_PLUGIN_ROOT="$HOME/.local/lib/qt6/plugins"
     SYS_PLUGIN_ROOT="/usr/lib/qt6/plugins"
 fi
+
+BUILD_DIR="$ROOT_DIR/kdecoration/build"
+cmake -S "$ROOT_DIR/kdecoration" -B "$BUILD_DIR" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$HOME/.local" \
+    -DKDE_INSTALL_PLUGINDIR="$LOCAL_PLUGIN_ROOT"
+cmake --build "$BUILD_DIR" -j"$(nproc)"
+cmake --install "$BUILD_DIR"
 
 mkdir -p "$HOME/.config/environment.d"
 printf 'QT_PLUGIN_PATH=%s:%s\n' "$LOCAL_PLUGIN_ROOT" "$SYS_PLUGIN_ROOT" > "$HOME/.config/environment.d/10-nocturneglass-kdeco.conf"
