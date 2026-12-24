@@ -74,3 +74,9 @@ chmod +x uninstall.sh
 ./uninstall.sh          # Remove all theme files, Kvantum theme, local KDecoration3 plugin & caches
 ./uninstall.sh --reset  # Also revert to Breeze Dark + widgetStyle=Breeze
 ```
+
+---
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0).
