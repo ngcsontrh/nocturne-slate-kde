@@ -5,7 +5,7 @@ widgetStyle=Breeze
 ColorScheme=NocturneGlassLight
 
 [kdeglobals][Icons]
-Theme=Papirus-Light
+Theme=breeze
 
 [plasmarc][Theme]
 name=nocturne-glass-light

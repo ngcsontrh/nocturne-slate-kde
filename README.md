@@ -35,9 +35,9 @@ A **smoked slate** (Dark) and **frosted glass** (Light) theme with adaptive cyan
    ```
    *(Or select **Nocturne Glass Dark** / **Nocturne Glass Light** in **System Settings → Colors & Themes → Global Theme** — leave **Desktop and window layout** unchecked to keep your existing panels and widgets.)*
 4. Add widgets to your panel: right-click the panel → **Add or Manage Widgets…** → drag **Nocturne Glass Calendar** and **Nocturne Glass Weather** onto the taskbar.
-5. *(Optional)* Recommended icons and Konsole font:
+5. *(Optional)* Recommended icons (select **Papirus-Dark** / **Papirus-Light** in **Icons** after installing) and Konsole font:
    ```bash
-   sudo dnf install papirus-icon-theme jetbrains-mono-fonts
+   sudo dnf install papirus-icon-theme papirus-icon-theme-dark papirus-icon-theme-light jetbrains-mono-fonts
    ```
 
 > **Tips:** `kwin_wayland` 6.8.4 loads `nocturneglass.so` from `~/.local/lib64/qt6/plugins/org.kde.kdecoration3/` via `QT_PLUGIN_PATH`; if your SELinux or system policy prevents local loading, copy `nocturneglass.so` into `/usr/lib64/qt6/plugins/org.kde.kdecoration3/`. Note: `prebuilt/linux-x86_64/nocturneglass.so` is built against Plasma 6.8.4 / Qt 6 — if your distro ships a different Qt/KDecoration3 ABI, use Option 2 below to build from source.
