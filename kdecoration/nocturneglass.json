@@ -2,13 +2,14 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Custom"
+                "Name": "Son Trinh"
             }
         ],
         "Description": "Smoked slate frosted glass window decoration with cyan accents for Plasma 6.8",
-        "Id": "org.custom.nocturneglass",
+        "Id": "io.github.ngcsontrh.nocturneglass",
         "License": "GPL-3.0-or-later",
-        "Name": "Nocturne Glass"
+        "Name": "Nocturne Glass",
+        "Website": "https://github.com/ngcsontrh/nocturne-glass-kde"
     },
     "org.kde.kdecoration3": {
         "blur": true,

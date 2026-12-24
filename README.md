@@ -9,15 +9,15 @@ A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasm
 - **Color Scheme**: `color-schemes/NocturneGlass.colors`
 - **Kvantum Theme (required)**: `kvantum/NocturneGlass/` (`NocturneGlass.svg`, `NocturneGlass.kvconfig`, `NocturneGlass.colors`)
 - **Plasma Style (SVG)**: `plasma-style/nocturne-glass/` (vertical panel, popups, Windows 11–style taskbar pill/minimized states in `tasks.svg`, `plasmoidheading.svg`, `button.svg`, `viewitem.svg`, `arrows.svg`, `calendar.svg`)
-- **Calendar Plasmoid (QML)**: `plasmoids/org.custom.nocturneglass.calendar/` (standalone stacked `h:mm / M/d` vertical taskbar clock, frosted-glass calendar flyout, and **Focus** countdown timer)
-- **Weather Plasmoid (QML)**: `plasmoids/org.custom.nocturneglass.weather/` (standalone widget powered by **Open-Meteo** — no API key required — featuring global city autocomplete dropdown, hourly & 5-day forecast, `°C`/`°F` toggle, persistent location, request cancellation, 10s timeouts, and offline error messages)
-- **Window Decoration (KDecoration3)**: `kdecoration/` + prebuilt `prebuilt/fedora44-x86_64/nocturneglass.so`
+- **Calendar Plasmoid (QML)**: `plasmoids/io.github.ngcsontrh.nocturneglass.calendar/` (standalone stacked `h:mm / M/d` vertical taskbar clock, frosted-glass calendar flyout, and **Focus** countdown timer)
+- **Weather Plasmoid (QML)**: `plasmoids/io.github.ngcsontrh.nocturneglass.weather/` (standalone widget powered by **Open-Meteo** — no API key required — featuring global city autocomplete dropdown, hourly & 5-day forecast, `°C`/`°F` toggle, persistent location, request cancellation, 10s timeouts, and offline error messages)
+- **Window Decoration (KDecoration3)**: `kdecoration/` + prebuilt `prebuilt/linux-x86_64/nocturneglass.so`
 - **Konsole**: `konsole/` (`Opacity=0.82`, `Blur=true`)
-- **Global Theme**: `look-and-feel/org.custom.nocturneglass/` (`widgetStyle=kvantum`, `library=nocturneglass`)
+- **Global Theme**: `look-and-feel/io.github.ngcsontrh.nocturneglass/` (`widgetStyle=kvantum`, `library=nocturneglass`)
 
 ---
 
-## Option 1: Install Prebuilt — 100% `~/.local` & `~/.config` (Fedora 44 x86_64)
+## Option 1: Install Prebuilt — 100% `~/.local` & `~/.config` (`linux-x86_64`)
 
 1. Install **Kvantum** (required — the installer exits early if missing):
    ```bash
@@ -25,7 +25,7 @@ A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasm
    ```
 2. Extract and run the installer (no `sudo` needed):
    ```bash
-   unzip nocturne-glass-prebuilt-fedora44.zip
+   unzip nocturne-glass-prebuilt-linux-x86_64.zip
    cd nocturne-glass
    chmod +x install-prebuilt.sh
    ./install-prebuilt.sh
@@ -33,7 +33,7 @@ A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasm
 3. **Log out and log back in** (Wayland) so systemd loads `QT_PLUGIN_PATH` and KWin discovers the local `KDecoration3` plugin.
 4. Apply the theme:
    ```bash
-   plasma-apply-lookandfeel -a org.custom.nocturneglass
+   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass
    ```
    *(Or select **Nocturne Glass** in **System Settings → Colors & Themes → Global Theme**.)*
 5. Add widgets to your panel: right-click the panel → **Add or Manage Widgets…** → drag **Nocturne Glass Calendar** and **Nocturne Glass Weather** onto the taskbar.
@@ -42,7 +42,7 @@ A **smoked slate** frosted-glass theme with cyan `#00e5ff` accents for KDE Plasm
    sudo dnf install papirus-icon-theme jetbrains-mono-fonts
    ```
 
-> **Tips:** Adjust window translucency in **Kvantum Manager → Configure Active Theme → Reduce window opacity** (default `22%`). `kwin_wayland` 6.8.4 on Fedora 44 loads `nocturneglass.so` from `~/.local/lib64/qt6/plugins/org.kde.kdecoration3/` via `QT_PLUGIN_PATH`; if your SELinux or system policy prevents local loading, copy `nocturneglass.so` into `/usr/lib64/qt6/plugins/org.kde.kdecoration3/`.
+> **Tips:** Adjust window translucency in **Kvantum Manager → Configure Active Theme → Reduce window opacity** (default `22%`). `kwin_wayland` 6.8.4 loads `nocturneglass.so` from `~/.local/lib64/qt6/plugins/org.kde.kdecoration3/` via `QT_PLUGIN_PATH`; if your SELinux or system policy prevents local loading, copy `nocturneglass.so` into `/usr/lib64/qt6/plugins/org.kde.kdecoration3/`. Note: `prebuilt/linux-x86_64/nocturneglass.so` is built against Plasma 6.8.4 / Qt 6 — if your distro ships a different Qt/KDecoration3 ABI, use Option 2 below to build from source.
 
 ---
 
@@ -62,7 +62,7 @@ chmod +x install.sh
 Then log out and log back in, and apply the theme:
 
 ```bash
-plasma-apply-lookandfeel -a org.custom.nocturneglass
+plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass
 ```
 
 ---

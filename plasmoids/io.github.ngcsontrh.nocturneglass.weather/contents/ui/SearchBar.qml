@@ -1,0 +1,171 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls as QQC2
+import org.kde.plasma.components as PlasmaComponents
+
+// Search bar row: city autocomplete input + unit toggle + manual refresh
+RowLayout {
+    id: searchBar
+
+    required property var controller
+    required property var theme
+
+    spacing: 6
+
+    Rectangle {
+        Layout.fillWidth: true
+        Layout.preferredHeight: 34
+        radius: 8
+        color: searchBar.theme.inputBg
+        border.width: 1
+        border.color: searchInput.activeFocus ? searchBar.theme.accentCyan : searchBar.theme.hairline
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 10
+            anchors.rightMargin: 8
+            spacing: 6
+
+            Canvas {
+                width: 14
+                height: 14
+                Layout.alignment: Qt.AlignVCenter
+                onPaint: {
+                    const ctx = getContext("2d")
+                    ctx.clearRect(0, 0, width, height)
+                    ctx.strokeStyle = searchBar.theme.textMuted.toString()
+                    ctx.lineWidth = 1.5
+                    ctx.lineCap = "round"
+                    ctx.beginPath()
+                    ctx.arc(6, 6, 4.2, 0, Math.PI * 2)
+                    ctx.stroke()
+                    ctx.beginPath()
+                    ctx.moveTo(9.1, 9.1)
+                    ctx.lineTo(12.2, 12.2)
+                    ctx.stroke()
+                }
+            }
+
+            QQC2.TextField {
+                id: searchInput
+                Layout.fillWidth: true
+                background: Item {}
+                color: searchBar.theme.textPrimary
+                text: searchBar.controller.searchQuery
+                placeholderText: "Search city worldwide..."
+                placeholderTextColor: searchBar.theme.placeholderText
+                font.pixelSize: 12
+                selectByMouse: true
+                onTextEdited: searchBar.controller.updateSearchQuery(text)
+                Keys.onEscapePressed: {
+                    searchBar.controller.closeDropdown()
+                    searchInput.focus = false
+                }
+                Keys.onReturnPressed: searchBar.controller.selectFirstSuggestion()
+            }
+
+            Item {
+                visible: searchBar.controller.searchQuery.length > 0
+                width: 16
+                height: 16
+                Layout.alignment: Qt.AlignVCenter
+
+                Canvas {
+                    anchors.centerIn: parent
+                    width: 10
+                    height: 10
+                    onPaint: {
+                        const ctx = getContext("2d")
+                        ctx.clearRect(0, 0, width, height)
+                        ctx.strokeStyle = searchBar.theme.textMuted.toString()
+                        ctx.lineWidth = 1.5
+                        ctx.lineCap = "round"
+                        ctx.beginPath()
+                        ctx.moveTo(2, 2)
+                        ctx.lineTo(8, 8)
+                        ctx.moveTo(8, 2)
+                        ctx.lineTo(2, 8)
+                        ctx.stroke()
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: searchBar.controller.clearSearch()
+                }
+            }
+        }
+    }
+
+    // Unit toggle °C / °F
+    Rectangle {
+        width: 34
+        height: 34
+        radius: 8
+        color: unitMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.18) : searchBar.theme.cardBg
+        border.width: 1
+        border.color: searchBar.theme.hairline
+
+        PlasmaComponents.Label {
+            anchors.centerIn: parent
+            text: searchBar.controller.useFahrenheit ? "°F" : "°C"
+            font.pixelSize: 11
+            font.weight: Font.DemiBold
+            color: searchBar.theme.textPrimary
+        }
+        MouseArea {
+            id: unitMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: searchBar.controller.toggleUnit()
+        }
+    }
+
+    // Manual refresh
+    Rectangle {
+        width: 34
+        height: 34
+        radius: 8
+        color: refMouse.containsMouse ? Qt.rgba(0.0, 0.898, 1.0, 0.18) : searchBar.theme.cardBg
+        border.width: 1
+        border.color: searchBar.theme.hairline
+
+        Canvas {
+            anchors.centerIn: parent
+            width: 14
+            height: 14
+            visible: !searchBar.controller.loading
+            onPaint: {
+                const ctx = getContext("2d")
+                ctx.clearRect(0, 0, width, height)
+                ctx.strokeStyle = searchBar.theme.iconPrimary.toString()
+                ctx.lineWidth = 1.5
+                ctx.lineCap = "round"
+                ctx.lineJoin = "round"
+                ctx.beginPath()
+                ctx.arc(7, 7, 4.6, -Math.PI * 0.2, Math.PI * 1.35)
+                ctx.stroke()
+                ctx.beginPath()
+                ctx.moveTo(9.8, 2.2)
+                ctx.lineTo(11.1, 4.8)
+                ctx.lineTo(8.3, 4.9)
+                ctx.stroke()
+            }
+        }
+        PlasmaComponents.Label {
+            anchors.centerIn: parent
+            visible: searchBar.controller.loading
+            text: "…"
+            font.pixelSize: 14
+            color: searchBar.theme.accentCyan
+        }
+        MouseArea {
+            id: refMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: searchBar.controller.fetchWeather()
+        }
+    }
+}

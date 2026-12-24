@@ -2,7 +2,7 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "Custom"
+        "Name": "Son Trinh"
       }
     ],
     "Category": "Plasma Theme",
@@ -11,7 +11,8 @@
     "Id": "nocturne-glass",
     "License": "GPL-3.0-or-later",
     "Name": "Nocturne Glass",
-    "Version": "1.0.0"
+    "Version": "1.0.0",
+    "Website": "https://github.com/ngcsontrh/nocturne-glass-kde"
   },
   "X-Plasma-API": "5.0"
 }

@@ -26,11 +26,14 @@ mkdir -p "$HOME/.local/share/plasma/desktoptheme" "$HOME/.local/share/plasma/loo
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass" \
        "$HOME/.local/share/plasma/look-and-feel/org.custom.nocturneglass" \
        "$HOME/.local/share/plasma/plasmoids/org.custom.nocturneglass.calendar" \
-       "$HOME/.local/share/plasma/plasmoids/org.custom.nocturneglass.weather"
+       "$HOME/.local/share/plasma/plasmoids/org.custom.nocturneglass.weather" \
+       "$HOME/.local/share/plasma/look-and-feel/io.github.ngcsontrh.nocturneglass" \
+       "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneglass.calendar" \
+       "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneglass.weather"
 cp -r "$ROOT_DIR/plasma-style/nocturne-glass" "$HOME/.local/share/plasma/desktoptheme/"
-cp -r "$ROOT_DIR/look-and-feel/org.custom.nocturneglass" "$HOME/.local/share/plasma/look-and-feel/"
-cp -r "$ROOT_DIR/plasmoids/org.custom.nocturneglass.calendar" "$HOME/.local/share/plasma/plasmoids/"
-cp -r "$ROOT_DIR/plasmoids/org.custom.nocturneglass.weather" "$HOME/.local/share/plasma/plasmoids/"
+cp -r "$ROOT_DIR/look-and-feel/io.github.ngcsontrh.nocturneglass" "$HOME/.local/share/plasma/look-and-feel/"
+cp -r "$ROOT_DIR/plasmoids/io.github.ngcsontrh.nocturneglass.calendar" "$HOME/.local/share/plasma/plasmoids/"
+cp -r "$ROOT_DIR/plasmoids/io.github.ngcsontrh.nocturneglass.weather" "$HOME/.local/share/plasma/plasmoids/"
 
 echo "[4/5] Installing & enabling Kvantum theme..."
 mkdir -p "$HOME/.config/Kvantum"
@@ -63,4 +66,4 @@ printf 'QT_PLUGIN_PATH=%s:%s\n' "$LOCAL_PLUGIN_ROOT" "$SYS_PLUGIN_ROOT" > "$HOME
 
 echo ""
 echo "Done! Log out and log back in (Wayland), then apply:"
-echo "  plasma-apply-lookandfeel -a org.custom.nocturneglass"
+echo "  plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneglass"
