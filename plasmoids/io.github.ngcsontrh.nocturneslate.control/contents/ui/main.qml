@@ -236,7 +236,45 @@ PlasmoidItem {
                         }
                     }
                 }
-                ControlTile { theme: uiTheme; label: "Energy saver" }
+                ControlTile {
+                    theme: uiTheme
+                    label: "Energy saver"
+                    active: controlController.energySaverEnabled
+                    onToggled: controlController.toggleEnergySaver()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool activeState: controlController.energySaverEnabled
+                        property bool lightMode: uiTheme.isLight
+                        onActiveStateChanged: requestPaint()
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            const c = activeState ? uiTheme.activeText.toString() : uiTheme.textPrimary.toString()
+                            ctx.strokeStyle = c
+                            ctx.fillStyle = c
+                            ctx.lineWidth = 1.4
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+                            // Battery outline (open on left for leaf)
+                            ctx.beginPath()
+                            ctx.moveTo(9.5, 6.5)
+                            ctx.lineTo(16.5, 6.5)
+                            ctx.lineTo(16.5, 15.5)
+                            ctx.lineTo(9.5, 15.5)
+                            ctx.stroke()
+                            // Battery terminal
+                            ctx.fillRect(16.8, 9.2, 1.8, 3.6)
+                            // Leaf on left
+                            ctx.beginPath()
+                            ctx.moveTo(3.5, 13.8)
+                            ctx.quadraticCurveTo(4.0, 6.5, 11.2, 7.2)
+                            ctx.quadraticCurveTo(10.8, 14.5, 3.5, 13.8)
+                            ctx.fill()
+                        }
+                    }
+                }
             }
 
             // Expandable multi-display layout switcher (Extend right/left, Mirror, Primary, External)

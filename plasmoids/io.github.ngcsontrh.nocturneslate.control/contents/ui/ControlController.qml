@@ -143,6 +143,35 @@ QtObject {
         runCommand("kcmshell6 kcm_kscreen")
     }
 
+    /** True when KDE PowerDevil power profile is set to `power-saver`. */
+    property bool energySaverEnabled: false
+
+    /** Queries the active power profile from KDE PowerDevil over D-Bus. */
+    function refreshPowerProfile() {
+        runCommand(
+            "qdbus6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/PowerProfile org.kde.Solid.PowerManagement.Actions.PowerProfile.currentProfile",
+            function(stdout, stderr, exitCode) {
+                if (exitCode === 0) {
+                    controller.energySaverEnabled = stdout.trim() === "power-saver"
+                }
+            }
+        )
+    }
+
+    /** Toggles between `power-saver` and `balanced` power profiles via KDE PowerDevil D-Bus. */
+    function toggleEnergySaver() {
+        const nextProfile = controller.energySaverEnabled ? "balanced" : "power-saver"
+        controller.energySaverEnabled = (nextProfile === "power-saver")
+        runCommand(
+            "qdbus6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/PowerProfile org.kde.Solid.PowerManagement.Actions.PowerProfile.setProfile " + nextProfile,
+            function(stdout, stderr, exitCode) {
+                if (exitCode !== 0) {
+                    controller.refreshPowerProfile()
+                }
+            }
+        )
+    }
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 
