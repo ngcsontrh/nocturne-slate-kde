@@ -172,6 +172,72 @@ QtObject {
         )
     }
 
+    /** List of controllable brightness displays (`{ id, label, value, max }`). */
+    property var brightnessDisplays: []
+    /** Whether individual per-display brightness sliders are expanded. */
+    property bool brightnessPanelOpen: false
+    /** Primary brightness percentage (0-100). */
+    readonly property int primaryBrightness: brightnessDisplays.length > 0
+        ? Math.round(brightnessDisplays[0].value * 100 / Math.max(1, brightnessDisplays[0].max))
+        : 0
+
+    /** Discovers all displays exposed by KDE Plasma 6's `org.kde.ScreenBrightness` D-Bus API. */
+    function refreshBrightness() {
+        const probeCmd =
+            "python3 -c \""
+            + "import json, subprocess\n"
+            + "def q(*a): return subprocess.check_output(['qdbus6', *a], text=True, stderr=subprocess.DEVNULL).strip()\n"
+            + "out = []\n"
+            + "try:\n"
+            + "    names = q('org.kde.ScreenBrightness', '/org/kde/ScreenBrightness', 'org.kde.ScreenBrightness.DisplaysDBusNames').splitlines()\n"
+            + "    for n in [x.strip() for x in names if x.strip()]:\n"
+            + "        p = '/org/kde/ScreenBrightness/' + n\n"
+            + "        lbl = q('org.kde.ScreenBrightness', p, 'org.kde.ScreenBrightness.Display.Label')\n"
+            + "        cur = int(q('org.kde.ScreenBrightness', p, 'org.kde.ScreenBrightness.Display.Brightness'))\n"
+            + "        mx = int(q('org.kde.ScreenBrightness', p, 'org.kde.ScreenBrightness.Display.MaxBrightness'))\n"
+            + "        out.append({'id': n, 'label': lbl or n, 'value': cur, 'max': max(1, mx)})\n"
+            + "except Exception:\n"
+            + "    try:\n"
+            + "        cur = int(q('org.kde.Solid.PowerManagement', '/org/kde/Solid/PowerManagement/Actions/BrightnessControl', 'org.kde.Solid.PowerManagement.Actions.BrightnessControl.brightness'))\n"
+            + "        mx = int(q('org.kde.Solid.PowerManagement', '/org/kde/Solid/PowerManagement/Actions/BrightnessControl', 'org.kde.Solid.PowerManagement.Actions.BrightnessControl.brightnessMax'))\n"
+            + "        out.append({'id': 'legacy', 'label': 'Display', 'value': cur, 'max': max(1, mx)})\n"
+            + "    except Exception:\n"
+            + "        pass\n"
+            + "print(json.dumps(out))\""
+        runCommand(probeCmd, function(stdout, stderr, exitCode) {
+            if (exitCode === 0) {
+                try {
+                    const list = JSON.parse(stdout.trim() || "[]")
+                    controller.brightnessDisplays = Array.isArray(list) ? list : []
+                } catch (e) {
+                    controller.brightnessDisplays = []
+                }
+            }
+        })
+    }
+
+    /** Sets brightness percentage (0-100) for a specific display id (or primary display). */
+    function setDisplayBrightness(displayId, percent) {
+        const pct = Math.max(0, Math.min(100, Math.round(percent)))
+        const next = []
+        let target = null
+        for (let i = 0; i < controller.brightnessDisplays.length; i++) {
+            const d = Object.assign({}, controller.brightnessDisplays[i])
+            if (d.id === displayId || (!displayId && i === 0)) {
+                d.value = Math.round(pct * d.max / 100)
+                target = d
+            }
+            next.push(d)
+        }
+        controller.brightnessDisplays = next
+        if (!target) return
+        if (target.id === "legacy") {
+            runCommand("qdbus6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/BrightnessControl org.kde.Solid.PowerManagement.Actions.BrightnessControl.setBrightness " + target.value)
+        } else {
+            runCommand("qdbus6 org.kde.ScreenBrightness /org/kde/ScreenBrightness/" + target.id + " org.kde.ScreenBrightness.Display.SetBrightness " + target.value + " 0")
+        }
+    }
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 

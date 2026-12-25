@@ -300,10 +300,108 @@ PlasmoidItem {
                 Layout.margins: 16
                 spacing: 14
 
+                // Brightness slider (supports multi-display expansion via KDE ScreenBrightness)
                 ControlSlider {
                     theme: uiTheme
-                    value: 0
-                    interactive: false
+                    value: controlController.primaryBrightness
+                    interactive: controlController.brightnessDisplays.length > 0
+                    onMoved: function(v) {
+                        if (controlController.brightnessDisplays.length > 0) {
+                            controlController.setDisplayBrightness(controlController.brightnessDisplays[0].id, v)
+                        }
+                    }
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool lightMode: uiTheme.isLight
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            ctx.strokeStyle = uiTheme.textPrimary.toString()
+                            ctx.lineWidth = 1.4
+                            ctx.lineCap = "round"
+                            ctx.beginPath()
+                            ctx.arc(10, 10, 4.0, 0, Math.PI * 2)
+                            ctx.stroke()
+                            for (let i = 0; i < 8; i++) {
+                                const a = i * Math.PI / 4
+                                ctx.beginPath()
+                                ctx.moveTo(10 + Math.cos(a) * 6.3, 10 + Math.sin(a) * 6.3)
+                                ctx.lineTo(10 + Math.cos(a) * 8.4, 10 + Math.sin(a) * 8.4)
+                                ctx.stroke()
+                            }
+                        }
+                    }
+
+                    rightSlot: [
+                        Item {
+                            visible: controlController.brightnessDisplays.length > 1
+                            width: 24
+                            height: 24
+                            Canvas {
+                                anchors.centerIn: parent
+                                width: 12
+                                height: 12
+                                property bool expanded: controlController.brightnessPanelOpen
+                                property bool lightMode: uiTheme.isLight
+                                onExpandedChanged: requestPaint()
+                                onLightModeChanged: requestPaint()
+                                onPaint: {
+                                    const ctx = getContext("2d")
+                                    ctx.clearRect(0, 0, width, height)
+                                    ctx.strokeStyle = uiTheme.textMuted.toString()
+                                    ctx.lineWidth = 1.5
+                                    ctx.lineCap = "round"
+                                    ctx.lineJoin = "round"
+                                    ctx.beginPath()
+                                    if (expanded) {
+                                        ctx.moveTo(2.5, 4.5); ctx.lineTo(6, 8); ctx.lineTo(9.5, 4.5)
+                                    } else {
+                                        ctx.moveTo(4.5, 2.5); ctx.lineTo(8, 6); ctx.lineTo(4.5, 9.5)
+                                    }
+                                    ctx.stroke()
+                                }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: controlController.brightnessPanelOpen = !controlController.brightnessPanelOpen
+                            }
+                        }
+                    ]
+                }
+
+                // Per-display brightness sliders when expanded
+                ColumnLayout {
+                    visible: controlController.brightnessPanelOpen && controlController.brightnessDisplays.length > 1
+                    Layout.fillWidth: true
+                    spacing: 8
+
+                    Repeater {
+                        model: controlController.brightnessDisplays
+
+                        ColumnLayout {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            spacing: 2
+
+                            Text {
+                                Layout.leftMargin: 32
+                                text: modelData.label + " (" + Math.round(modelData.value * 100 / Math.max(1, modelData.max)) + "%)"
+                                font.pixelSize: 10
+                                color: uiTheme.textMuted
+                            }
+
+                            ControlSlider {
+                                theme: uiTheme
+                                value: Math.round(modelData.value * 100 / Math.max(1, modelData.max))
+                                onMoved: function(v) {
+                                    controlController.setDisplayBrightness(modelData.id, v)
+                                }
+                            }
+                        }
+                    }
                 }
 
                 ControlSlider {
