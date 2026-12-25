@@ -274,6 +274,46 @@ QtObject {
         runCommand("kcmshell6 kcm_pulseaudio")
     }
 
+    /** True when the device reports a battery. */
+    property bool hasBattery: false
+    /** Battery charge percentage (0-100). */
+    property int batteryPercent: 0
+    /** True when battery is charging or plugged in. */
+    property bool batteryCharging: false
+
+    /** KDE Plasma powermanagement DataEngine for live battery readings. */
+    readonly property Plasma5Support.DataSource powerSource: Plasma5Support.DataSource {
+        engine: "powermanagement"
+        connectedSources: ["Battery"]
+        onNewData: function(sourceName, data) {
+            if (sourceName === "Battery") {
+                controller.hasBattery = Boolean(data["Has Battery"])
+                if (data["Percent"] !== undefined) {
+                    controller.batteryPercent = Number(data["Percent"])
+                }
+                const state = String(data["State"] || "")
+                controller.batteryCharging = (state === "Charging" || Boolean(data["Plugged in"]))
+            }
+        }
+    }
+
+    /** Opens KDE System Settings. */
+    function openSystemSettings() {
+        runCommand("systemsettings")
+    }
+
+    /** Refreshes all live system states from KDE backends. */
+    function refreshAll() {
+        refreshWifi()
+        refreshBluetooth()
+        refreshDisplays()
+        refreshPowerProfile()
+        refreshBrightness()
+        refreshVolume()
+    }
+
+    Component.onCompleted: refreshAll()
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 

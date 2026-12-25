@@ -493,7 +493,7 @@ PlasmoidItem {
                 }
             }
 
-            // Footer bar shell (battery + settings)
+            // Footer bar (battery status + KDE System Settings button)
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 46
@@ -505,6 +505,98 @@ PlasmoidItem {
                     anchors.top: parent.top
                     height: 1
                     color: uiTheme.hairline
+                }
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 16
+                    anchors.rightMargin: 14
+                    spacing: 8
+
+                    // Battery icon + percentage (shown when battery exists)
+                    RowLayout {
+                        visible: controlController.hasBattery
+                        spacing: 7
+
+                        Canvas {
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 14
+                            property int pct: controlController.batteryPercent
+                            property bool charging: controlController.batteryCharging
+                            property bool lightMode: uiTheme.isLight
+                            onPctChanged: requestPaint()
+                            onChargingChanged: requestPaint()
+                            onLightModeChanged: requestPaint()
+                            onPaint: {
+                                const ctx = getContext("2d")
+                                ctx.clearRect(0, 0, width, height)
+                                const stroke = charging ? uiTheme.accentGreen.toString() : uiTheme.textPrimary.toString()
+                                ctx.strokeStyle = stroke
+                                ctx.fillStyle = charging ? uiTheme.accentGreen.toString() : uiTheme.textPrimary.toString()
+                                ctx.lineWidth = 1.3
+                                // Outline
+                                ctx.strokeRect(1, 2, 19, 10)
+                                // Terminal
+                                ctx.fillRect(20.5, 4.8, 2, 4.4)
+                                // Charge fill
+                                const fw = Math.max(0, Math.min(15, 15 * (pct / 100)))
+                                ctx.fillRect(3, 4, fw, 6)
+                            }
+                        }
+
+                        Text {
+                            text: controlController.batteryPercent + "%"
+                            font.pixelSize: 12
+                            font.weight: Font.Medium
+                            color: uiTheme.textPrimary
+                        }
+                    }
+
+                    Item { Layout.fillWidth: true }
+
+                    // Settings gear button
+                    Rectangle {
+                        Layout.preferredWidth: 30
+                        Layout.preferredHeight: 30
+                        radius: 8
+                        color: gearMouse.containsMouse ? uiTheme.tileHoverBg : "transparent"
+
+                        Canvas {
+                            anchors.centerIn: parent
+                            width: 18
+                            height: 18
+                            property bool lightMode: uiTheme.isLight
+                            onLightModeChanged: requestPaint()
+                            onPaint: {
+                                const ctx = getContext("2d")
+                                ctx.clearRect(0, 0, width, height)
+                                ctx.strokeStyle = uiTheme.textPrimary.toString()
+                                ctx.lineWidth = 1.4
+                                ctx.lineCap = "round"
+                                ctx.beginPath()
+                                ctx.arc(9, 9, 2.8, 0, Math.PI * 2)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.arc(9, 9, 5.6, 0, Math.PI * 2)
+                                ctx.stroke()
+                                for (let i = 0; i < 8; i++) {
+                                    const a = i * Math.PI / 4
+                                    ctx.beginPath()
+                                    ctx.moveTo(9 + Math.cos(a) * 5.6, 9 + Math.sin(a) * 5.6)
+                                    ctx.lineTo(9 + Math.cos(a) * 7.6, 9 + Math.sin(a) * 7.6)
+                                    ctx.stroke()
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            id: gearMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: controlController.openSystemSettings()
+                        }
+                    }
                 }
             }
         }
