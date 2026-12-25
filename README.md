@@ -1,80 +1,88 @@
-# Nocturne Slate (KDE Plasma 6.8.4, Wayland)
+# Nocturne Slate
 
-A **smoked slate** (Dark) and **frosted slate** (Light) theme with adaptive cyan/teal accents for KDE Plasma 6.8.4 (Wayland). QtWidgets apps use the native **Breeze** style so Dark/Light switching stays fully synchronized with zero extra dependencies, while Plasma surfaces, both plasmoids, and the `KDecoration3` window decoration keep translucent frosted slate styling and automatically adapt to your active Dark/Light color scheme.
+A translucent **Dark** (smoked slate) and **Light** (frosted slate) theme with adaptive cyan/teal accents for KDE Plasma 6.
+
+It uses native **Breeze** for Qt apps so dark/light switching stays in sync with zero extra style engines, while Plasma panels, window decorations, Konsole, and both companion widgets share a frosted slate look that adapts automatically to your active color scheme.
 
 ![Nocturne Slate Dark Preview](docs/preview-dark.png)
 
 ![Nocturne Slate Light Preview](docs/preview-light.png)
 
-## Components
+## What's Included
 
-- **Color Schemes (Dark & Light)**: `color-schemes/NocturneSlateDark.colors`, `color-schemes/NocturneSlateLight.colors`
-- **Plasma Styles (SVG)**: `plasma-style/nocturne-slate-dark/` (dark), `plasma-style/nocturne-slate-light/` (light)
-- **Calendar Plasmoid (QML, auto-adaptive)**: `plasmoids/io.github.ngcsontrh.nocturneslate.calendar/` (standalone stacked `h:mm / M/d` taskbar clock, frosted-slate calendar flyout, and **Focus** countdown timer — automatically adapts to dark/light system color schemes via `Kirigami.Theme`)
-- **Weather Plasmoid (QML, auto-adaptive)**: `plasmoids/io.github.ngcsontrh.nocturneslate.weather/` (powered by **Open-Meteo** — no API key required — global city autocomplete, hourly & 5-day forecast, `°C`/`°F` toggle, persistent location, request cancellation, 10s timeouts, offline error messages, and automatic dark/light adaptation)
-- **Window Decoration (KDecoration3, auto-adaptive)**: `kdecoration/` + prebuilt `prebuilt/linux-x86_64/nocturneslate.so` (automatically adapts titlebar, buttons, borders, and shadow to the active dark/light `QPalette`)
-- **Konsole**: `konsole/` (`NocturneSlateDark` & `NocturneSlateLight`, blurred translucent backgrounds)
-- **Global Themes**: `look-and-feel/io.github.ngcsontrh.nocturneslate.dark/` (dark) & `look-and-feel/io.github.ngcsontrh.nocturneslate.light/` (light)
+- **Global Themes (Dark & Light)** — Color schemes, Plasma styles, and window decoration defaults
+- **Window Decoration** — Frosted titlebars, borders, and subtle shadows that follow your dark/light palette
+- **Nocturne Slate Calendar** — Stacked taskbar clock with a collapsible calendar popup on panels, and an always-expanded clock + calendar card on the desktop
+- **Nocturne Slate Weather** — Live weather powered by [Open-Meteo](https://open-meteo.com/) (no API key required) with global city search, hourly and 5-day forecasts, `°C`/`°F` toggle, and an always-expanded desktop layout
+- **Konsole Profiles** — Matching Dark and Light profiles with blurred translucent backgrounds
 
----
+## Install
 
-## Option 1: Install Prebuilt — 100% `~/.local` & `~/.config` (`linux-x86_64`)
+Everything installs inside `~/.local` and `~/.config` (no `sudo` required).
 
-1. Extract and run the installer (no `sudo` needed):
+### Option 1: Prebuilt (`linux-x86_64`)
+
+1. Download and extract the release archive, or clone this repository.
+2. Run the installer:
    ```bash
-   unzip nocturne-slate-prebuilt-linux-x86_64.zip
-   cd nocturne-slate
    chmod +x install-prebuilt.sh
    ./install-prebuilt.sh
    ```
-2. **Log out and log back in** (Wayland) so systemd loads `QT_PLUGIN_PATH` and KWin discovers the local `KDecoration3` plugin.
-3. Apply the theme (Dark or Light):
-   ```bash
-   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.dark   # Dark
-   plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.light  # Light
-   ```
-   *(Or select **Nocturne Slate Dark** / **Nocturne Slate Light** in **System Settings → Colors & Themes → Global Theme** — leave **Desktop and window layout** unchecked to keep your existing panels and widgets.)*
-4. Add widgets to your panel: right-click the panel → **Add or Manage Widgets…** → drag **Nocturne Slate Calendar** and **Nocturne Slate Weather** onto the taskbar.
-5. *(Optional)* Recommended icons (select **Papirus-Dark** / **Papirus-Light** in **Icons** after installing) and Konsole font:
-   ```bash
-   sudo dnf install papirus-icon-theme papirus-icon-theme-dark papirus-icon-theme-light jetbrains-mono-fonts
-   ```
+3. **Log out and log back in** so KDE picks up the local window decoration plugin.
 
-> **Tips:** `kwin_wayland` 6.8.4 loads `nocturneslate.so` from `~/.local/lib64/qt6/plugins/org.kde.kdecoration3/` via `QT_PLUGIN_PATH`; if your SELinux or system policy prevents local loading, copy `nocturneslate.so` into `/usr/lib64/qt6/plugins/org.kde.kdecoration3/`. Note: `prebuilt/linux-x86_64/nocturneslate.so` is built against Plasma 6.8.4 / Qt 6 — if your distro ships a different Qt/KDecoration3 ABI, use Option 2 below to build from source.
+> If your system uses a different Qt/KDecoration ABI or prevents loading local plugins, use **Option 2** below.
 
----
+### Option 2: Build from Source
 
-## Option 2: Build from Source
-
-Install build dependencies:
+Install the build dependencies for your distro:
 
 - **Fedora**: `sudo dnf install cmake extra-cmake-modules gcc-c++ qt6-qtbase-devel kf6-kcoreaddons-devel kdecoration-devel`
 - **Arch / EndeavourOS**: `sudo pacman -S cmake extra-cmake-modules qt6-base kcoreaddons kdecoration`
 - **Debian / Ubuntu**: `sudo apt install cmake extra-cmake-modules qt6-base-dev libkf6coreaddons-dev libkdecorations3-dev`
+
+Then run:
 
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
 
-Then log out and log back in, and apply the theme:
+**Log out and log back in** after installing.
+
+## Usage
+
+### Apply the Theme
 
 ```bash
-plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.dark
+plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.dark   # Dark
+plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.light  # Light
 ```
 
----
+Or open **System Settings → Colors & Themes → Global Theme** and select **Nocturne Slate Dark** or **Nocturne Slate Light**. Leave **Desktop and window layout** unchecked to keep your existing panels and widgets.
 
-## Uninstall (no `sudo` needed)
+### Add Widgets
+
+Right-click your panel or desktop → **Add or Manage Widgets…** and drag **Nocturne Slate Calendar** or **Nocturne Slate Weather**:
+
+- **On a panel (taskbar):** Appears as a compact icon/clock and opens a popup when clicked.
+- **On the desktop:** Displays the full always-expanded card view at matching `340×500` proportions.
+
+### Optional Extras
+
+For matching icons and terminal font:
+
+- **Fedora**: `sudo dnf install papirus-icon-theme papirus-icon-theme-dark papirus-icon-theme-light jetbrains-mono-fonts`
+
+## Uninstall
 
 ```bash
 chmod +x uninstall.sh
-./uninstall.sh          # Remove all theme files, local KDecoration3 plugin & caches
-./uninstall.sh --reset  # Also revert to Breeze Dark + widgetStyle=Breeze
+./uninstall.sh          # Remove theme files, local plugin, and caches
+./uninstall.sh --reset  # Also revert to Breeze Dark
 ```
 
----
+## Contributing & License
 
-## License
+For architecture, local development, and testing instructions, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-This project is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0).
+Licensed under the [GNU General Public License v3.0](LICENSE).

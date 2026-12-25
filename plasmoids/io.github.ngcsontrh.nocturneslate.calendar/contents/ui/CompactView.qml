@@ -40,16 +40,14 @@ Item {
             text: Qt.formatTime(compact.controller.nowDate, "h:mm")
             font.pixelSize: 12
             font.weight: Font.Medium
-            color: compact.controller.timerRunning ? compact.theme.accentCyan : compact.theme.textPrimary
+            color: compact.theme.textPrimary
         }
 
         PlasmaComponents.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: compact.controller.timerRunning
-                ? compact.controller.formattedCountdown
-                : Qt.formatDate(compact.controller.nowDate, "M/d")
+            text: Qt.formatDate(compact.controller.nowDate, "M/d")
             font.pixelSize: 11
-            color: compact.controller.timerRunning ? compact.theme.accentCyan : compact.theme.textMuted
+            color: compact.theme.textMuted
         }
     }
 

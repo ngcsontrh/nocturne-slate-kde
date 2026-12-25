@@ -24,6 +24,7 @@ Rectangle {
             ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
                 spacing: 2
 
                 PlasmaComponents.Label {
@@ -46,6 +47,7 @@ Rectangle {
                 }
                 PlasmaComponents.Label {
                     Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredHeight: 12
                     text: modelData.rain > 0 ? modelData.rain + "%" : ""
                     font.pixelSize: 9
                     color: card.theme.accentSky

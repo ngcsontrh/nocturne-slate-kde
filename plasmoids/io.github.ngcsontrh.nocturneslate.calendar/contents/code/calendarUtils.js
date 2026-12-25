@@ -2,7 +2,7 @@
 // @ts-check
 
 /**
- * Pure calendar date math, 6x7 month grid generation, and focus timer helpers.
+ * Pure calendar date math and 6x7 month grid generation.
  * Designed for Qt 6 QML (QJSEngine) with zero external or Qt dependencies.
  */
 
@@ -33,18 +33,6 @@ var WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
  */
 var GRID_CELL_COUNT = 42
 
-/** @type {number} Default focus session length in minutes. */
-var DEFAULT_FOCUS_MINUTES = 30
-
-/** @type {number} Minimum allowed focus session length in minutes. */
-var MIN_FOCUS_MINUTES = 5
-
-/** @type {number} Maximum allowed focus session length in minutes. */
-var MAX_FOCUS_MINUTES = 180
-
-/** @type {number} Step size in minutes for increment/decrement controls. */
-var FOCUS_STEP_MINUTES = 5
-
 /**
  * Builds a stable day-level cache key ("YYYY-M-D") for detecting midnight rollover.
  *
@@ -70,36 +58,6 @@ function shiftMonth(year, month, delta) {
         year: shifted.getFullYear(),
         month: shifted.getMonth()
     }
-}
-
-/**
- * Clamps a focus timer duration into the supported [MIN_FOCUS_MINUTES, MAX_FOCUS_MINUTES] range.
- *
- * @param {number} minutes Candidate focus duration in minutes.
- * @returns {number} Clamped duration in minutes.
- */
-function clampFocusMinutes(minutes) {
-    if (minutes < MIN_FOCUS_MINUTES) {
-        return MIN_FOCUS_MINUTES
-    }
-    if (minutes > MAX_FOCUS_MINUTES) {
-        return MAX_FOCUS_MINUTES
-    }
-    return minutes
-}
-
-/**
- * Formats a countdown duration in seconds as "M:SS" (e.g. 65 -> "1:05", 1800 -> "30:00").
- * Negative or fractional inputs are floored and clamped to zero.
- *
- * @param {number} totalSeconds Remaining duration in seconds.
- * @returns {string} Formatted countdown string.
- */
-function formatCountdown(totalSeconds) {
-    const safeSeconds = Math.max(0, Math.floor(totalSeconds))
-    const minutes = Math.floor(safeSeconds / 60)
-    const seconds = safeSeconds % 60
-    return minutes + ":" + (seconds < 10 ? "0" + seconds : seconds)
 }
 
 /**

@@ -35,7 +35,9 @@ PlasmoidItem {
         }
     }
 
-    preferredRepresentation: compactRepresentation
+    readonly property bool isDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
+
+    preferredRepresentation: isDesktop ? fullRepresentation : compactRepresentation
 
     compactRepresentation: CompactView {
         controller: weatherController
@@ -45,58 +47,75 @@ PlasmoidItem {
         onToggleExpanded: root.expanded = !root.expanded
     }
 
-    // Full frosted slate flyout popup with autocomplete search
+    // Desktop uses always-expanded card view (340×500); panel uses flyout popup (340×492)
     fullRepresentation: Item {
         Layout.preferredWidth: 340
-        Layout.preferredHeight: 492
-        Layout.minimumWidth: 316
-        Layout.minimumHeight: 440
+        Layout.preferredHeight: root.isDesktop ? 500 : 492
+        Layout.minimumWidth: root.isDesktop ? 320 : 316
+        Layout.minimumHeight: root.isDesktop ? 460 : 440
 
-        ColumnLayout {
+        Loader {
             anchors.fill: parent
-            anchors.margins: 14
-            spacing: 10
-
-            SearchBar {
-                Layout.fillWidth: true
-                controller: weatherController
-                theme: uiTheme
-            }
-
-            CurrentWeatherCard {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 132
-                controller: weatherController
-                theme: uiTheme
-            }
-
-            MetricsRow {
-                Layout.fillWidth: true
-                controller: weatherController
-                theme: uiTheme
-            }
-
-            HourlyForecastCard {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 82
-                controller: weatherController
-                theme: uiTheme
-            }
-
-            DailyForecastCard {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+            active: root.isDesktop
+            visible: active
+            sourceComponent: DesktopView {
                 controller: weatherController
                 theme: uiTheme
             }
         }
 
-        SearchDropdown {
-            x: 14
-            y: 52
-            width: parent.width - 28
-            controller: weatherController
-            theme: uiTheme
+        Loader {
+            anchors.fill: parent
+            active: !root.isDesktop
+            visible: active
+            sourceComponent: Item {
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 14
+                    spacing: 10
+
+                    SearchBar {
+                        Layout.fillWidth: true
+                        controller: weatherController
+                        theme: uiTheme
+                    }
+
+                    CurrentWeatherCard {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 132
+                        controller: weatherController
+                        theme: uiTheme
+                    }
+
+                    MetricsRow {
+                        Layout.fillWidth: true
+                        controller: weatherController
+                        theme: uiTheme
+                    }
+
+                    HourlyForecastCard {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 82
+                        controller: weatherController
+                        theme: uiTheme
+                    }
+
+                    DailyForecastCard {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        controller: weatherController
+                        theme: uiTheme
+                    }
+                }
+
+                SearchDropdown {
+                    x: 14
+                    y: 52
+                    width: parent.width - 28
+                    controller: weatherController
+                    theme: uiTheme
+                }
+            }
         }
     }
 }

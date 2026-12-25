@@ -6,7 +6,7 @@
       }
     ],
     "Category": "Date and Time",
-    "Description": "Compact vertical/horizontal taskbar clock with a Windows 11-style frosted slate calendar and focus timer",
+    "Description": "Compact vertical/horizontal taskbar clock with a frosted slate calendar and always-expanded desktop view",
     "EnabledByDefault": true,
     "Icon": "preferences-system-time",
     "Id": "io.github.ngcsontrh.nocturneslate.calendar",
