@@ -238,6 +238,42 @@ QtObject {
         }
     }
 
+    /** Current system audio sink volume percentage (0-100). */
+    property int volumePercent: 50
+    /** True while default audio sink is muted. */
+    property bool volumeMuted: false
+
+    /** Queries default audio sink volume and mute state via PipeWire (`wpctl`). */
+    function refreshVolume() {
+        runCommand("wpctl get-volume @DEFAULT_AUDIO_SINK@", function(stdout, stderr, exitCode) {
+            if (exitCode === 0) {
+                const m = stdout.match(/Volume:\s*([0-9.]+)/)
+                if (m) {
+                    controller.volumePercent = Math.max(0, Math.min(100, Math.round(parseFloat(m[1]) * 100)))
+                }
+                controller.volumeMuted = /\[MUTED\]/.test(stdout)
+            }
+        })
+    }
+
+    /** Sets default audio sink volume percentage (0-100) via `wpctl`. */
+    function setVolume(percent) {
+        const pct = Math.max(0, Math.min(100, Math.round(percent)))
+        controller.volumePercent = pct
+        runCommand("wpctl set-volume @DEFAULT_AUDIO_SINK@ " + pct + "%")
+    }
+
+    /** Toggles mute on the default audio sink via `wpctl`. */
+    function toggleMute() {
+        controller.volumeMuted = !controller.volumeMuted
+        runCommand("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+    }
+
+    /** Opens KDE's Audio Volume settings module. */
+    function openAudioSettings() {
+        runCommand("kcmshell6 kcm_pulseaudio")
+    }
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 

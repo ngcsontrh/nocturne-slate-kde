@@ -404,10 +404,92 @@ PlasmoidItem {
                     }
                 }
 
+                // Volume slider + mute + mixer settings shortcut
                 ControlSlider {
                     theme: uiTheme
-                    value: 0
-                    interactive: false
+                    value: controlController.volumeMuted ? 0 : controlController.volumePercent
+                    onMoved: function(v) { controlController.setVolume(v) }
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool mutedState: controlController.volumeMuted
+                        property bool lightMode: uiTheme.isLight
+                        onMutedStateChanged: requestPaint()
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            ctx.strokeStyle = uiTheme.textPrimary.toString()
+                            ctx.lineWidth = 1.4
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+                            // Speaker cone
+                            ctx.beginPath()
+                            ctx.moveTo(3, 7.5); ctx.lineTo(6.2, 7.5); ctx.lineTo(10.5, 4.2)
+                            ctx.lineTo(10.5, 15.8); ctx.lineTo(6.2, 12.5); ctx.lineTo(3, 12.5)
+                            ctx.closePath(); ctx.stroke()
+                            if (mutedState) {
+                                ctx.beginPath()
+                                ctx.moveTo(13, 7.2); ctx.lineTo(17.5, 12.8)
+                                ctx.moveTo(17.5, 7.2); ctx.lineTo(13, 12.8)
+                                ctx.stroke()
+                            } else {
+                                ctx.beginPath()
+                                ctx.arc(10.5, 10, 3.6, -0.35 * Math.PI, 0.35 * Math.PI)
+                                ctx.stroke()
+                                ctx.beginPath()
+                                ctx.arc(10.5, 10, 6.2, -0.38 * Math.PI, 0.38 * Math.PI)
+                                ctx.stroke()
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: controlController.toggleMute()
+                        }
+                    }
+
+                    rightSlot: [
+                        Item {
+                            width: 34
+                            height: 24
+                            Canvas {
+                                anchors.centerIn: parent
+                                width: 30
+                                height: 18
+                                property bool lightMode: uiTheme.isLight
+                                onLightModeChanged: requestPaint()
+                                onPaint: {
+                                    const ctx = getContext("2d")
+                                    ctx.clearRect(0, 0, width, height)
+                                    ctx.strokeStyle = uiTheme.textPrimary.toString()
+                                    ctx.fillStyle = uiTheme.isLight ? "#f8fafc" : "#1f2933"
+                                    ctx.lineWidth = 1.3
+                                    ctx.lineCap = "round"
+                                    const ys = [4.5, 9, 13.5]
+                                    const xs = [6, 12.5, 8.5]
+                                    for (let i = 0; i < 3; i++) {
+                                        ctx.beginPath()
+                                        ctx.moveTo(1.5, ys[i]); ctx.lineTo(16.5, ys[i])
+                                        ctx.stroke()
+                                        ctx.beginPath()
+                                        ctx.arc(xs[i], ys[i], 2.0, 0, Math.PI * 2)
+                                        ctx.fill(); ctx.stroke()
+                                    }
+                                    // Chevron
+                                    ctx.lineJoin = "round"
+                                    ctx.beginPath()
+                                    ctx.moveTo(22.5, 5.5); ctx.lineTo(26, 9); ctx.lineTo(22.5, 12.5)
+                                    ctx.stroke()
+                                }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: controlController.openAudioSettings()
+                            }
+                        }
+                    ]
                 }
             }
 
