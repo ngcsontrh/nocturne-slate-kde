@@ -57,7 +57,47 @@ PlasmoidItem {
                 ControlTile { theme: uiTheme; label: "Bluetooth"; hasChevron: true }
                 ControlTile { theme: uiTheme; label: "Display"; hasChevron: true }
                 ControlTile { theme: uiTheme; label: "Do Not Disturb" }
-                ControlTile { theme: uiTheme; label: "Dark mode"; outlinedStyle: true; active: !uiTheme.isLight }
+                ControlTile {
+                    theme: uiTheme
+                    label: uiTheme.isLight ? "Light mode" : "Dark mode"
+                    outlinedStyle: true
+                    active: !uiTheme.isLight
+                    busy: controlController.themeSwitching
+                    onToggled: controlController.toggleDarkMode()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool lightMode: uiTheme.isLight
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            const c = uiTheme.textPrimary.toString()
+                            ctx.strokeStyle = c
+                            ctx.fillStyle = c
+                            ctx.lineWidth = 1.4
+                            ctx.lineCap = "round"
+                            const cx = width / 2, cy = height / 2, r = 5.2
+                            // Outer circle
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, r, 0, Math.PI * 2)
+                            ctx.stroke()
+                            // Right half filled
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2)
+                            ctx.closePath()
+                            ctx.fill()
+                            // Rays
+                            for (let i = 0; i < 8; i++) {
+                                const a = i * Math.PI / 4
+                                ctx.beginPath()
+                                ctx.moveTo(cx + Math.cos(a) * 7.6, cy + Math.sin(a) * 7.6)
+                                ctx.lineTo(cx + Math.cos(a) * 9.5, cy + Math.sin(a) * 9.5)
+                                ctx.stroke()
+                            }
+                        }
+                    }
+                }
                 ControlTile { theme: uiTheme; label: "Energy saver" }
             }
 
