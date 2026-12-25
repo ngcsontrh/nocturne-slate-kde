@@ -1,0 +1,20 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Son Trinh"
+      }
+    ],
+    "Category": "System Information",
+    "Description": "Frosted slate notifications widget with list and detail views powered by KDE Plasma 6 NotificationManager",
+    "EnabledByDefault": true,
+    "Icon": "notifications",
+    "Id": "io.github.ngcsontrh.nocturneslate.notifications",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Slate Notifications",
+    "Version": "1.0.0",
+    "Website": "https://github.com/ngcsontrh/nocturne-slate-kde"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
