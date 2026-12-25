@@ -6,7 +6,7 @@
 #include <QPainter>
 #include <QPainterPath>
 
-namespace NocturneGlass
+namespace NocturneSlate
 {
 
 namespace
@@ -77,4 +77,4 @@ std::shared_ptr<KDecoration3::DecorationShadow> createShadow(bool active, qreal 
     return shadow;
 }
 
-} // namespace NocturneGlass
+} // namespace NocturneSlate

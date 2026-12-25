@@ -1,0 +1,18 @@
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][General]
+ColorScheme=NocturneSlateDark
+
+[kdeglobals][Icons]
+Theme=breeze-dark
+
+[plasmarc][Theme]
+name=nocturne-slate-dark
+
+[kwinrc][org.kde.kdecoration2]
+library=nocturneslate
+theme=Nocturne Slate
+BorderSize=Tiny
+ButtonsOnLeft=MS
+ButtonsOnRight=IAX

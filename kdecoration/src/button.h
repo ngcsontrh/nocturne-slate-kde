@@ -6,7 +6,7 @@
 #include <QPainter>
 #include <QRectF>
 
-namespace NocturneGlass
+namespace NocturneSlate
 {
 
 class Decoration;
@@ -30,4 +30,4 @@ private:
     QColor backgroundColor() const;
 };
 
-} // namespace NocturneGlass
+} // namespace NocturneSlate

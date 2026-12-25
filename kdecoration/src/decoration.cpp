@@ -11,7 +11,7 @@
 #include <QPalette>
 #include <QRegion>
 
-namespace NocturneGlass
+namespace NocturneSlate
 {
 
 namespace
@@ -137,10 +137,10 @@ QColor Decoration::titleBarColor() const
 {
     const bool active = window() && window()->isActive();
     if (isLightTheme()) {
-        // Frosted cool-white translucent glass
+        // Frosted cool-white translucent slate
         return active ? QColor(244, 247, 251, 214) : QColor(234, 239, 245, 196);
     }
-    // Smoked cool-slate translucent glass
+    // Smoked cool-slate translucent slate
     return active ? QColor(30, 36, 45, 206) : QColor(24, 28, 35, 186);
 }
 
@@ -253,7 +253,7 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
     QPainterPath outerPath;
     outerPath.addRoundedRect(fullRect, r, r);
 
-    // Paint frosted glass titlebar clipped to the top strip of the rounded frame
+    // Paint frosted slate titlebar clipped to the top strip of the rounded frame
     painter->save();
     painter->setClipRect(repaintRegion);
     painter->setClipPath(outerPath, Qt::IntersectClip);
@@ -307,4 +307,4 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintRegion)
     painter->restore();
 }
 
-} // namespace NocturneGlass
+} // namespace NocturneSlate

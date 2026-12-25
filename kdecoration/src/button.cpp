@@ -6,7 +6,7 @@
 #include <QPen>
 #include <QPainterPath>
 
-namespace NocturneGlass
+namespace NocturneSlate
 {
 
 Button::Button(KDecoration3::DecorationButtonType type, Decoration *decoration, QObject *parent)
@@ -156,4 +156,4 @@ void Button::paint(QPainter *painter, const QRectF & /*repaintRegion*/)
     painter->restore();
 }
 
-} // namespace NocturneGlass
+} // namespace NocturneSlate

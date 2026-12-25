@@ -8,7 +8,7 @@
 #include <QRectF>
 #include <QVariant>
 
-namespace NocturneGlass
+namespace NocturneSlate
 {
 
 class Decoration : public KDecoration3::Decoration
@@ -45,4 +45,4 @@ private:
     KDecoration3::DecorationButtonGroup *m_rightButtons = nullptr;
 };
 
-} // namespace NocturneGlass
+} // namespace NocturneSlate

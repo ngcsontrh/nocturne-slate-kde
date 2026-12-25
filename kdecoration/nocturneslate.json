@@ -1,0 +1,23 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Son Trinh"
+            }
+        ],
+        "Description": "Smoked slate frosted window decoration with cyan accents for Plasma 6.8",
+        "Id": "io.github.ngcsontrh.nocturneslate",
+        "License": "GPL-3.0-or-later",
+        "Name": "Nocturne Slate",
+        "Website": "https://github.com/ngcsontrh/nocturne-slate-kde"
+    },
+    "org.kde.kdecoration3": {
+        "blur": true,
+        "recommendedBorderSize": "Tiny",
+        "themes": {
+            "Nocturne Slate": {
+                "borderSize": "Tiny"
+            }
+        }
+    }
+}

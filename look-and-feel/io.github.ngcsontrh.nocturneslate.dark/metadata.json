@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Son Trinh"
+      }
+    ],
+    "Description": "Smoked slate frosted Global Theme with #00e5ff cyan accents for KDE Plasma 6.8",
+    "Id": "io.github.ngcsontrh.nocturneslate.dark",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Slate Dark",
+    "Website": "https://github.com/ngcsontrh/nocturne-slate-kde"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

@@ -1,0 +1,20 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Son Trinh"
+      }
+    ],
+    "Category": "Date and Time",
+    "Description": "Compact vertical/horizontal taskbar clock with a Windows 11-style frosted slate calendar and focus timer",
+    "EnabledByDefault": true,
+    "Icon": "preferences-system-time",
+    "Id": "io.github.ngcsontrh.nocturneslate.calendar",
+    "License": "GPL-3.0-or-later",
+    "Name": "Nocturne Slate Calendar",
+    "Version": "1.0.0",
+    "Website": "https://github.com/ngcsontrh/nocturne-slate-kde"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

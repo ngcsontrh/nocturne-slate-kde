@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(nocturneglass_kdeco VERSION 1.0.0 LANGUAGES CXX)
+project(nocturneslate_kdeco VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,14 +24,14 @@ find_package(KF6 6.0 REQUIRED COMPONENTS
 
 find_package(KDecoration3 REQUIRED)
 
-add_library(nocturneglass MODULE
+add_library(nocturneslate MODULE
     src/button.cpp
     src/decoration.cpp
     src/shadow.cpp
     src/plugin.cpp
 )
 
-target_link_libraries(nocturneglass
+target_link_libraries(nocturneslate
     PRIVATE
         Qt6::Core
         Qt6::Gui
@@ -39,8 +39,8 @@ target_link_libraries(nocturneglass
         KDecoration3::KDecoration
 )
 
-target_include_directories(nocturneglass PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(nocturneslate PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-install(TARGETS nocturneglass
+install(TARGETS nocturneslate
     DESTINATION ${KDE_INSTALL_PLUGINDIR}/org.kde.kdecoration3
 )
