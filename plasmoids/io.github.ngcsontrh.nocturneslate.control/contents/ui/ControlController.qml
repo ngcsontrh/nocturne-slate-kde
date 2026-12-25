@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.notificationmanager as NotificationManager
+import "../code/controlUtils.js" as ControlUtils
 
 /**
  * Controller shell for Nocturne Slate Control Center.
@@ -101,6 +102,45 @@ QtObject {
     /** Opens KDE's Bluetooth settings module. */
     function openBluetoothSettings() {
         runCommand("kcmshell6 kcm_bluetooth")
+    }
+
+    /** Controls visibility of the expandable display layout switcher panel. */
+    property bool displayPanelOpen: false
+    /** Connected outputs parsed from `kscreen-doctor -j`. */
+    property var displayOutputs: []
+    /** Last applied display layout mode (`extend-right`, `extend-left`, `mirror`, `primary`, `external`). */
+    property string activeDisplayMode: "extend-right"
+
+    /** Refreshes connected display outputs via KDE's `kscreen-doctor -j`. */
+    function refreshDisplays() {
+        runCommand("kscreen-doctor -j", function(stdout, stderr, exitCode) {
+            if (exitCode === 0) {
+                controller.displayOutputs = ControlUtils.parseOutputs(stdout)
+            }
+        })
+    }
+
+    /** Toggles the expandable Display Layout switcher panel. */
+    function toggleDisplayPanel() {
+        controller.displayPanelOpen = !controller.displayPanelOpen
+        if (controller.displayPanelOpen) {
+            controller.refreshDisplays()
+        }
+    }
+
+    /** Applies a multi-display layout mode via `kscreen-doctor`. */
+    function applyDisplayMode(mode) {
+        const cmd = ControlUtils.buildDisplayLayoutCommand(controller.displayOutputs, mode)
+        if (!cmd) return
+        controller.activeDisplayMode = mode
+        runCommand(cmd, function() {
+            controller.refreshDisplays()
+        })
+    }
+
+    /** Opens KDE's Display Configuration settings module. */
+    function openDisplaySettings() {
+        runCommand("kcmshell6 kcm_kscreen")
     }
 
     /** Internal map of pending command callbacks keyed by command string. */

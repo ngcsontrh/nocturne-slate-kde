@@ -125,7 +125,43 @@ PlasmoidItem {
                         }
                     }
                 }
-                ControlTile { theme: uiTheme; label: "Display"; hasChevron: true }
+                ControlTile {
+                    theme: uiTheme
+                    label: "Display"
+                    hasChevron: true
+                    chevronExpanded: controlController.displayPanelOpen
+                    active: controlController.displayPanelOpen
+                    outlinedStyle: true
+                    onToggled: controlController.toggleDisplayPanel()
+                    onChevronClicked: controlController.toggleDisplayPanel()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool lightMode: uiTheme.isLight
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            ctx.strokeStyle = uiTheme.textPrimary.toString()
+                            ctx.lineWidth = 1.4
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+                            // Back monitor
+                            ctx.strokeRect(8.5, 4.5, 9.5, 7.2)
+                            // Front monitor
+                            ctx.fillStyle = uiTheme.isLight ? "#e2e8f0" : "#2b3642"
+                            ctx.fillRect(3.5, 7.8, 10.5, 7.6)
+                            ctx.strokeRect(3.5, 7.8, 10.5, 7.6)
+                            // Stand
+                            ctx.beginPath()
+                            ctx.moveTo(8.8, 15.4)
+                            ctx.lineTo(8.8, 18.0)
+                            ctx.moveTo(6.2, 18.0)
+                            ctx.lineTo(11.4, 18.0)
+                            ctx.stroke()
+                        }
+                    }
+                }
                 ControlTile {
                     theme: uiTheme
                     label: "Do Not Disturb"
@@ -201,6 +237,13 @@ PlasmoidItem {
                     }
                 }
                 ControlTile { theme: uiTheme; label: "Energy saver" }
+            }
+
+            // Expandable multi-display layout switcher (Extend right/left, Mirror, Primary, External)
+            DisplayLayoutPanel {
+                visible: controlController.displayPanelOpen
+                controller: controlController
+                theme: uiTheme
             }
 
             // Divider
