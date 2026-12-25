@@ -56,6 +56,7 @@ rm -rf "$HOME/.local/share/plasma/look-and-feel/io.github.ngcsontrh.nocturneslat
 rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneslate.calendar"
 rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneslate.weather"
 rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneslate.notifications"
+rm -rf "$HOME/.local/share/plasma/plasmoids/io.github.ngcsontrh.nocturneslate.control"
 
 echo "[4/5] Removing local KDecoration3 plugin & environment.d config..."
 rm -f "$HOME/.local/lib64/qt6/plugins/org.kde.kdecoration3/nocturneglass.so"
