@@ -92,7 +92,39 @@ PlasmoidItem {
                         }
                     }
                 }
-                ControlTile { theme: uiTheme; label: "Bluetooth"; hasChevron: true }
+                ControlTile {
+                    theme: uiTheme
+                    label: "Bluetooth"
+                    hasChevron: true
+                    active: controlController.bluetoothEnabled
+                    busy: controlController.bluetoothBusy
+                    onToggled: controlController.toggleBluetooth()
+                    onChevronClicked: controlController.openBluetoothSettings()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool activeState: controlController.bluetoothEnabled
+                        property bool lightMode: uiTheme.isLight
+                        onActiveStateChanged: requestPaint()
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            ctx.strokeStyle = activeState ? uiTheme.activeText.toString() : uiTheme.textPrimary.toString()
+                            ctx.lineWidth = 1.5
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+                            ctx.beginPath()
+                            ctx.moveTo(7.2, 7.2)
+                            ctx.lineTo(15.2, 14.8)
+                            ctx.lineTo(11, 18.8)
+                            ctx.lineTo(11, 3.2)
+                            ctx.lineTo(15.2, 7.2)
+                            ctx.lineTo(7.2, 14.8)
+                            ctx.stroke()
+                        }
+                    }
+                }
                 ControlTile { theme: uiTheme; label: "Display"; hasChevron: true }
                 ControlTile {
                     theme: uiTheme

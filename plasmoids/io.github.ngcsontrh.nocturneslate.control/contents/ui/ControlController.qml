@@ -71,6 +71,38 @@ QtObject {
         runCommand("kcmshell6 kcm_networkmanagement")
     }
 
+    /** True while Bluetooth controller is powered on. */
+    property bool bluetoothEnabled: false
+    /** True while toggling Bluetooth power. */
+    property bool bluetoothBusy: false
+
+    /** Queries current Bluetooth controller state via `bluetoothctl`. */
+    function refreshBluetooth() {
+        runCommand("bluetoothctl show", function(stdout, stderr, exitCode) {
+            if (exitCode === 0) {
+                controller.bluetoothEnabled = /Powered:\s*yes/i.test(stdout)
+            }
+        })
+    }
+
+    /** Toggles Bluetooth controller power via `bluetoothctl`. */
+    function toggleBluetooth() {
+        if (controller.bluetoothBusy) return
+        const target = controller.bluetoothEnabled ? "off" : "on"
+        controller.bluetoothBusy = true
+        runCommand("bluetoothctl power " + target, function(stdout, stderr, exitCode) {
+            controller.bluetoothBusy = false
+            if (exitCode === 0) {
+                controller.bluetoothEnabled = (target === "on")
+            }
+        })
+    }
+
+    /** Opens KDE's Bluetooth settings module. */
+    function openBluetoothSettings() {
+        runCommand("kcmshell6 kcm_bluetooth")
+    }
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 
