@@ -39,6 +39,38 @@ QtObject {
         notificationSettings.save()
     }
 
+    /** True while Wi-Fi radio is enabled. */
+    property bool wifiEnabled: false
+    /** True while toggling Wi-Fi state. */
+    property bool wifiBusy: false
+
+    /** Queries current Wi-Fi radio state via NetworkManager (`nmcli`). */
+    function refreshWifi() {
+        runCommand("nmcli radio wifi", function(stdout, stderr, exitCode) {
+            if (exitCode === 0) {
+                controller.wifiEnabled = stdout.trim() === "enabled"
+            }
+        })
+    }
+
+    /** Toggles Wi-Fi radio state via NetworkManager (`nmcli`). */
+    function toggleWifi() {
+        if (controller.wifiBusy) return
+        const target = controller.wifiEnabled ? "off" : "on"
+        controller.wifiBusy = true
+        runCommand("nmcli radio wifi " + target, function(stdout, stderr, exitCode) {
+            controller.wifiBusy = false
+            if (exitCode === 0) {
+                controller.wifiEnabled = (target === "on")
+            }
+        })
+    }
+
+    /** Opens KDE's Network Management settings module. */
+    function openWifiSettings() {
+        runCommand("kcmshell6 kcm_networkmanagement")
+    }
+
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})
 

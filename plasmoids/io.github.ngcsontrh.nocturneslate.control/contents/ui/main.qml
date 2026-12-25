@@ -53,7 +53,45 @@ PlasmoidItem {
                 columnSpacing: 12
                 uniformCellWidths: true
 
-                ControlTile { theme: uiTheme; label: "Wi-Fi"; hasChevron: true }
+                ControlTile {
+                    theme: uiTheme
+                    label: "Wi-Fi"
+                    hasChevron: true
+                    active: controlController.wifiEnabled
+                    busy: controlController.wifiBusy
+                    onToggled: controlController.toggleWifi()
+                    onChevronClicked: controlController.openWifiSettings()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool activeState: controlController.wifiEnabled
+                        property bool lightMode: uiTheme.isLight
+                        onActiveStateChanged: requestPaint()
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            const c = activeState ? uiTheme.activeText.toString() : uiTheme.textPrimary.toString()
+                            ctx.strokeStyle = c
+                            ctx.fillStyle = c
+                            ctx.lineWidth = 1.6
+                            ctx.lineCap = "round"
+                            const cx = 11, cy = 15.8
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, 9.2, -0.78 * Math.PI, -0.22 * Math.PI)
+                            ctx.stroke()
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, 6.0, -0.78 * Math.PI, -0.22 * Math.PI)
+                            ctx.stroke()
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, 2.8, -0.78 * Math.PI, -0.22 * Math.PI)
+                            ctx.stroke()
+                            ctx.beginPath()
+                            ctx.arc(cx, cy, 1.1, 0, Math.PI * 2)
+                            ctx.fill()
+                        }
+                    }
+                }
                 ControlTile { theme: uiTheme; label: "Bluetooth"; hasChevron: true }
                 ControlTile { theme: uiTheme; label: "Display"; hasChevron: true }
                 ControlTile {
