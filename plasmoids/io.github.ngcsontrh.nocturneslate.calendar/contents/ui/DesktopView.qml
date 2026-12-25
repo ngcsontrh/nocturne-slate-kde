@@ -21,9 +21,7 @@ Item {
     Layout.minimumWidth: 320
     Layout.minimumHeight: 460
 
-    readonly property bool isCurrentMonth:
-        desktop.controller.viewYear === desktop.controller.todayDate.getFullYear()
-        && desktop.controller.viewMonth === desktop.controller.todayDate.getMonth()
+    readonly property bool isCurrentMonth: desktop.controller.isCurrentMonth
 
     ColumnLayout {
         anchors.fill: parent
@@ -57,7 +55,7 @@ Item {
 
                     PlasmaComponents.Label {
                         Layout.alignment: Qt.AlignBaseline
-                        text: Qt.formatTime(desktop.controller.nowDate, "hh:mm")
+                        text: desktop.controller.formatHourMinute(desktop.controller.nowDate)
                         font.pixelSize: 44
                         font.weight: Font.Light
                         color: desktop.theme.textPrimary
@@ -65,7 +63,7 @@ Item {
 
                     PlasmaComponents.Label {
                         Layout.alignment: Qt.AlignBaseline
-                        text: ":" + Qt.formatTime(desktop.controller.nowDate, "ss")
+                        text: ":" + desktop.controller.formatSeconds(desktop.controller.nowDate)
                         font.pixelSize: 16
                         font.weight: Font.Normal
                         color: desktop.theme.textMuted
@@ -80,7 +78,7 @@ Item {
 
                     PlasmaComponents.Label {
                         Layout.alignment: Qt.AlignRight
-                        text: Qt.formatDate(desktop.controller.nowDate, "dddd")
+                        text: desktop.controller.formatWeekday(desktop.controller.nowDate)
                         font.pixelSize: 14
                         font.weight: Font.DemiBold
                         color: desktop.theme.accentCyan
@@ -88,7 +86,7 @@ Item {
 
                     PlasmaComponents.Label {
                         Layout.alignment: Qt.AlignRight
-                        text: Qt.formatDate(desktop.controller.nowDate, "MMMM d, yyyy")
+                        text: desktop.controller.formatLongDate(desktop.controller.nowDate)
                         font.pixelSize: 11
                         color: desktop.theme.textMuted
                     }

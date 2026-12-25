@@ -12,6 +12,11 @@ RowLayout {
 
     spacing: 6
 
+    /** Moves keyboard focus into the city search text field. */
+    function focusInput() {
+        searchInput.forceActiveFocus()
+    }
+
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: 34
@@ -54,7 +59,9 @@ RowLayout {
                 background: Item {}
                 color: searchBar.theme.textPrimary
                 text: searchBar.controller.searchQuery
-                placeholderText: "Search city worldwide..."
+                placeholderText: searchBar.controller.hasLocation
+                    ? "Search city worldwide..."
+                    : "Enter city name..."
                 placeholderTextColor: searchBar.theme.placeholderText
                 font.pixelSize: 12
                 selectByMouse: true
@@ -131,7 +138,10 @@ RowLayout {
         width: 34
         height: 34
         radius: 8
-        color: refMouse.containsMouse ? searchBar.theme.accentHoverBg : searchBar.theme.cardBg
+        opacity: searchBar.controller.hasLocation ? 1.0 : 0.45
+        color: (searchBar.controller.hasLocation && refMouse.containsMouse)
+            ? searchBar.theme.accentHoverBg
+            : searchBar.theme.cardBg
         border.width: 1
         border.color: searchBar.theme.hairline
 
@@ -169,8 +179,9 @@ RowLayout {
         MouseArea {
             id: refMouse
             anchors.fill: parent
+            enabled: searchBar.controller.hasLocation
             hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
+            cursorShape: searchBar.controller.hasLocation ? Qt.PointingHandCursor : Qt.ArrowCursor
             onClicked: searchBar.controller.fetchWeather()
         }
     }

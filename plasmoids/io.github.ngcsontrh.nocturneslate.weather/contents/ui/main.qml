@@ -17,10 +17,14 @@ PlasmoidItem {
     WeatherController {
         id: weatherController
 
-        cityName: Plasmoid.configuration.cityName || "Hanoi"
-        cityRegion: Plasmoid.configuration.cityRegion || "Vietnam"
-        latitude: Plasmoid.configuration.latitude
-        longitude: Plasmoid.configuration.longitude
+        cityName: Plasmoid.configuration.cityName || ""
+        cityRegion: Plasmoid.configuration.cityRegion || ""
+        latitude: Plasmoid.configuration.cityName.trim().length > 0
+            ? Plasmoid.configuration.latitude
+            : NaN
+        longitude: Plasmoid.configuration.cityName.trim().length > 0
+            ? Plasmoid.configuration.longitude
+            : NaN
         useFahrenheit: Plasmoid.configuration.useFahrenheit
 
         onLocationSelected: function(name, region, latitude, longitude) {
@@ -75,12 +79,21 @@ PlasmoidItem {
                     spacing: 10
 
                     SearchBar {
+                        id: panelSearchBar
                         Layout.fillWidth: true
                         controller: weatherController
                         theme: uiTheme
                     }
 
+                    LocationPromptCard {
+                        visible: !weatherController.hasLocation
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        theme: uiTheme
+                    }
+
                     CurrentWeatherCard {
+                        visible: weatherController.hasLocation
                         Layout.fillWidth: true
                         Layout.preferredHeight: 132
                         controller: weatherController
@@ -88,12 +101,14 @@ PlasmoidItem {
                     }
 
                     MetricsRow {
+                        visible: weatherController.hasLocation
                         Layout.fillWidth: true
                         controller: weatherController
                         theme: uiTheme
                     }
 
                     HourlyForecastCard {
+                        visible: weatherController.hasLocation
                         Layout.fillWidth: true
                         Layout.preferredHeight: 82
                         controller: weatherController
@@ -101,6 +116,7 @@ PlasmoidItem {
                     }
 
                     DailyForecastCard {
+                        visible: weatherController.hasLocation
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         controller: weatherController

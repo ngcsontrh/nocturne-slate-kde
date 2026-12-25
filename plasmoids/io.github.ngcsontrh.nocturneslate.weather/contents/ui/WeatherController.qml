@@ -10,16 +10,19 @@ QtObject {
     id: controller
 
     // Persisted location & unit (bound from Plasmoid.configuration in main.qml)
-    /** Active display city name. */
-    property string cityName: "Hanoi"
+    /** Active display city name (empty until the user selects a location). */
+    property string cityName: ""
     /** Active display region and country label. */
-    property string cityRegion: "Vietnam"
-    /** Active decimal latitude for forecast requests. */
-    property real latitude: 21.0285
-    /** Active decimal longitude for forecast requests. */
-    property real longitude: 105.8542
+    property string cityRegion: ""
+    /** Active decimal latitude for forecast requests (`NaN` until selected). */
+    property real latitude: NaN
+    /** Active decimal longitude for forecast requests (`NaN` until selected). */
+    property real longitude: NaN
     /** True when displaying Fahrenheit/mph, false for Celsius/km/h. */
     property bool useFahrenheit: false
+
+    /** True once the user has chosen a valid location. */
+    readonly property bool hasLocation: cityName.trim().length > 0 && isFinite(latitude) && isFinite(longitude)
 
     // Live weather state
     /** True while a weather forecast request is in flight. */
@@ -30,14 +33,14 @@ QtObject {
     property real currentTemp: NaN
     /** Current apparent/feels-like temperature in °C (`NaN` before first fetch). */
     property real feelsLike: NaN
-    /** Current rounded relative humidity percentage. */
-    property int humidity: 0
-    /** Current wind speed in km/h. */
-    property real windSpeed: 0
-    /** Current rounded mean sea-level pressure in hPa. */
-    property real pressure: 0
-    /** Current WMO weather interpretation code. */
-    property int weatherCode: 0
+    /** Current rounded relative humidity percentage (`NaN` before first fetch). */
+    property real humidity: NaN
+    /** Current wind speed in km/h (`NaN` before first fetch). */
+    property real windSpeed: NaN
+    /** Current rounded mean sea-level pressure in hPa (`NaN` before first fetch). */
+    property real pressure: NaN
+    /** Current WMO weather interpretation code (`-1` before first fetch). */
+    property int weatherCode: -1
     /** True when the current API timestamp falls during daytime. */
     property bool isDay: true
     /** Localized "hh:mm" timestamp of the last successful forecast refresh. */
@@ -75,13 +78,17 @@ QtObject {
 
     // Derived presentation helpers
     /** WeatherMeta (`{ icon, label }`) for the current conditions. */
-    readonly property var currentMeta: WeatherUtils.weatherMeta(weatherCode, isDay)
+    readonly property var currentMeta: hasLocation
+        ? WeatherUtils.weatherMeta(weatherCode, isDay)
+        : ({ icon: "📍", label: "No location" })
     /** Array of 3 WeatherMetric items for Humidity, Wind, and Pressure. */
     readonly property var metrics: WeatherUtils.buildMetrics(humidity, windSpeed, pressure, useFahrenheit)
     /** Subtitle displayed beneath the city name (error text or "Region · hh:mm"). */
-    readonly property string subtitleText: errorText.length > 0
-        ? errorText
-        : (cityRegion + (updatedAt ? " · " + updatedAt : ""))
+    readonly property string subtitleText: !hasLocation
+        ? "Enter a city above"
+        : (errorText.length > 0
+            ? errorText
+            : (cityRegion + (updatedAt ? " · " + updatedAt : "")))
 
     /**
      * Emitted when the user picks a city from autocomplete results.
@@ -98,16 +105,20 @@ QtObject {
      */
     signal unitToggled(bool useFahrenheit)
 
-    Component.onCompleted: fetchWeather()
+    Component.onCompleted: {
+        if (controller.hasLocation) {
+            fetchWeather()
+        }
+    }
     Component.onDestruction: {
         cancelSearch()
         cancelWeather()
     }
 
-    /** Auto-refresh timer firing every 30 minutes. */
+    /** Auto-refresh timer firing every 30 minutes when a location is set. */
     readonly property Timer refreshTimer: Timer {
         interval: WeatherUtils.REFRESH_INTERVAL_MS
-        running: true
+        running: controller.hasLocation
         repeat: true
         onTriggered: controller.fetchWeather()
     }
@@ -294,8 +305,19 @@ QtObject {
      * @param {number} [lonOverride] Optional longitude override (used immediately after selecting a city).
      */
     function fetchWeather(latOverride, lonOverride) {
-        const lat = (typeof latOverride === "number") ? latOverride : controller.latitude
-        const lon = (typeof lonOverride === "number") ? lonOverride : controller.longitude
+        const hasOverride = (typeof latOverride === "number" && typeof lonOverride === "number")
+        if (!hasOverride && !controller.hasLocation) {
+            cancelWeather()
+            controller.errorText = ""
+            return
+        }
+        const lat = hasOverride ? latOverride : controller.latitude
+        const lon = hasOverride ? lonOverride : controller.longitude
+        if (!isFinite(lat) || !isFinite(lon)) {
+            cancelWeather()
+            controller.errorText = ""
+            return
+        }
 
         cancelWeather()
         const seq = controller.weatherSeq

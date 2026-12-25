@@ -37,7 +37,7 @@ Item {
 
         PlasmaComponents.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Qt.formatTime(compact.controller.nowDate, "h:mm")
+            text: compact.controller.formatHourMinute(compact.controller.nowDate)
             font.pixelSize: 12
             font.weight: Font.Medium
             color: compact.theme.textPrimary
@@ -45,7 +45,7 @@ Item {
 
         PlasmaComponents.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Qt.formatDate(compact.controller.nowDate, "M/d")
+            text: compact.controller.formatShortDate(compact.controller.nowDate)
             font.pixelSize: 11
             color: compact.theme.textMuted
         }

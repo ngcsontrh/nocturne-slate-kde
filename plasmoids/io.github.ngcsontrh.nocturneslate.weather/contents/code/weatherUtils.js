@@ -205,6 +205,7 @@ function formatWind(kmh, useFahrenheit) {
  * @returns {WeatherMeta} Icon glyph and short human-readable weather condition.
  */
 function weatherMeta(code, dayFlag) {
+    if (isNaN(code) || code < 0) return { icon: "—", label: "Loading..." }
     const isDay = (dayFlag !== false)
     if (code === 0) return { icon: isDay ? "☀️" : "☾", label: isDay ? "Clear sky" : "Clear night" }
     if (code === 1) return { icon: isDay ? "🌤️" : "☾", label: "Mostly clear" }
@@ -299,9 +300,9 @@ function formatSuggestionRegion(item) {
  */
 function buildMetrics(humidity, windSpeed, pressure, useFahrenheit) {
     return [
-        { label: "Humidity", value: humidity + "%" },
+        { label: "Humidity", value: isNaN(humidity) ? "--" : Math.round(humidity) + "%" },
         { label: "Wind", value: formatWind(windSpeed, useFahrenheit) },
-        { label: "Pressure", value: pressure + " hPa" }
+        { label: "Pressure", value: isNaN(pressure) ? "--" : Math.round(pressure) + " hPa" }
     ]
 }
 

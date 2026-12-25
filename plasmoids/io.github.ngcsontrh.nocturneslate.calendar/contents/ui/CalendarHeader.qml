@@ -16,7 +16,7 @@ Item {
 
         PlasmaComponents.Label {
             Layout.fillWidth: true
-            text: Qt.formatDate(header.controller.nowDate, "dddd, MMMM d")
+            text: header.controller.formatLongDate(header.controller.nowDate)
             font.pixelSize: 13
             font.weight: Font.Medium
             color: header.theme.textPrimary

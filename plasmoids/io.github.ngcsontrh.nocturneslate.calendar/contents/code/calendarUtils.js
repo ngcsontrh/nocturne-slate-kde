@@ -2,109 +2,54 @@
 // @ts-check
 
 /**
- * Pure calendar date math and 6x7 month grid generation.
- * Designed for Qt 6 QML (QJSEngine) with zero external or Qt dependencies.
+ * Pure helper utilities for formatting weekday headers and matching calendar dates
+ * returned by KDE Plasma's `org.kde.plasma.workspace.calendar` backend.
  */
 
 /**
- * Represents a calendar month in JavaScript Date coordinates.
- * @typedef {Object} MonthRef
- * @property {number} year Full 4-digit year (e.g. 2026).
- * @property {number} month Zero-based month index (0 = January, 11 = December).
- */
-
-/**
- * Represents a single cell in a 6x7 month calendar grid.
- * @typedef {Object} CalendarCell
- * @property {number} day Day of month (1-31).
- * @property {boolean} inMonth True when the day belongs to the currently viewed month.
- * @property {boolean} isToday True when the day matches the reference "today" date.
- */
-
-/**
- * Short weekday labels starting on Sunday (matching Date.prototype.getDay()).
- * @type {readonly string[]}
- */
-var WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
-
-/**
- * Fixed number of cells rendered in the calendar grid (6 rows × 7 columns).
- * @type {number}
- */
-var GRID_CELL_COUNT = 42
-
-/**
- * Builds a stable day-level cache key ("YYYY-M-D") for detecting midnight rollover.
+ * Builds an ordered 7-entry array of localized weekday labels starting at `firstDayOfWeek`.
  *
- * @param {Date} date Date instance to convert.
- * @returns {string} Key combining full year, zero-based month, and day of month.
+ * @param {number} firstDayOfWeek First day index (0 = Sunday, 1 = Monday, ..., 6 = Saturday).
+ * @param {(weekday: number) => string} dayNameFn Locale-aware formatter (e.g. `Qt.locale().dayName`).
+ * @returns {string[]} Localized short weekday labels in display order.
  */
-function dateKey(date) {
-    return date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate()
+function buildWeekdays(firstDayOfWeek, dayNameFn) {
+    /** @type {string[]} */
+    const labels = []
+    for (let i = 0; i < 7; i++) {
+        labels.push(dayNameFn((firstDayOfWeek + i) % 7))
+    }
+    return labels
 }
 
 /**
- * Shifts a year/month pair forward or backward by a number of months,
- * correctly handling year boundaries (e.g. Dec + 1 -> Jan next year).
+ * Checks whether a 1-based `(year, month, day)` tuple from KDE's `DaysModel` matches `refDate`.
  *
- * @param {number} year Starting 4-digit year.
- * @param {number} month Starting zero-based month index (0-11).
- * @param {number} delta Number of months to move (positive or negative).
- * @returns {MonthRef} Resulting normalized year and zero-based month.
+ * @param {number} year 4-digit calendar year.
+ * @param {number} month 1-based month number (1 = January, 12 = December).
+ * @param {number} day Day of month (1-31).
+ * @param {Date} refDate Reference date from `org.kde.plasma.clock`.
+ * @returns {boolean} True when all date components match.
  */
-function shiftMonth(year, month, delta) {
-    const shifted = new Date(year, month + delta, 1)
-    return {
-        year: shifted.getFullYear(),
-        month: shifted.getMonth()
-    }
+function isSameDay(year, month, day, refDate) {
+    return (
+        year === refDate.getFullYear()
+        && month === (refDate.getMonth() + 1)
+        && day === refDate.getDate()
+    )
 }
 
 /**
- * Generates a 42-cell (6x7) grid for the given month, padded with trailing days
- * from the previous month and leading days from the next month.
+ * Checks whether a 1-based `(year, month)` pair matches the month of `refDate`.
  *
- * @param {number} year Target 4-digit year to display.
- * @param {number} month Target zero-based month index (0-11).
- * @param {Date} [today] Reference date used to mark the `isToday` cell (defaults to now).
- * @returns {CalendarCell[]} Ordered list of 42 calendar cell descriptors (Sunday-first).
+ * @param {number} year 4-digit calendar year.
+ * @param {number} month 1-based month number (1 = January, 12 = December).
+ * @param {Date} refDate Reference date from `org.kde.plasma.clock`.
+ * @returns {boolean} True when year and month match.
  */
-function buildMonthDays(year, month, today) {
-    const refDate = today || new Date()
-    const firstDay = new Date(year, month, 1).getDay() // 0 = Sun
-    const daysInMonth = new Date(year, month + 1, 0).getDate()
-    const prevMonthDays = new Date(year, month, 0).getDate()
-    /** @type {CalendarCell[]} */
-    const cells = []
-
-    for (let i = firstDay - 1; i >= 0; i--) {
-        cells.push({
-            day: prevMonthDays - i,
-            inMonth: false,
-            isToday: false
-        })
-    }
-
-    for (let d = 1; d <= daysInMonth; d++) {
-        const isToday = (
-            year === refDate.getFullYear()
-            && month === refDate.getMonth()
-            && d === refDate.getDate()
-        )
-        cells.push({
-            day: d,
-            inMonth: true,
-            isToday: isToday
-        })
-    }
-
-    while (cells.length < GRID_CELL_COUNT) {
-        cells.push({
-            day: cells.length - firstDay - daysInMonth + 1,
-            inMonth: false,
-            isToday: false
-        })
-    }
-
-    return cells
+function isSameMonth(year, month, refDate) {
+    return (
+        year === refDate.getFullYear()
+        && month === (refDate.getMonth() + 1)
+    )
 }

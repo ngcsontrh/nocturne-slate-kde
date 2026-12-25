@@ -17,7 +17,7 @@ ColumnLayout {
 
         PlasmaComponents.Label {
             Layout.fillWidth: true
-            text: Qt.formatDate(grid.controller.viewedMonthDate, "MMMM yyyy")
+            text: grid.controller.monthYearLabel
             font.pixelSize: 13
             font.weight: Font.DemiBold
             color: grid.theme.textPrimary
@@ -124,10 +124,16 @@ ColumnLayout {
         columnSpacing: 0
 
         Repeater {
-            model: grid.controller.monthDays
+            model: grid.controller.daysModel
 
             Item {
-                required property var modelData
+                required property int dayNumber
+                required property int monthNumber
+                required property int yearNumber
+                required property bool isCurrent
+
+                readonly property bool isToday: grid.controller.isTodayCell(yearNumber, monthNumber, dayNumber)
+
                 Layout.fillWidth: true
                 Layout.preferredHeight: 36
 
@@ -136,19 +142,19 @@ ColumnLayout {
                     height: 32
                     radius: 16
                     anchors.centerIn: parent
-                    color: modelData.isToday
+                    color: parent.isToday
                         ? grid.theme.accentCyan
                         : (dayMouse.containsMouse ? grid.theme.dayHoverBg : "transparent")
                 }
 
                 PlasmaComponents.Label {
                     anchors.centerIn: parent
-                    text: modelData.day
+                    text: parent.dayNumber
                     font.pixelSize: 12
-                    font.weight: modelData.isToday ? Font.Bold : Font.Normal
-                    color: modelData.isToday
+                    font.weight: parent.isToday ? Font.Bold : Font.Normal
+                    color: parent.isToday
                         ? grid.theme.todayText
-                        : (modelData.inMonth ? grid.theme.textPrimary : grid.theme.outOfMonthText)
+                        : (parent.isCurrent ? grid.theme.textPrimary : grid.theme.outOfMonthText)
                 }
 
                 MouseArea {

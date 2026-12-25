@@ -29,12 +29,21 @@ Item {
         spacing: 10
 
         SearchBar {
+            id: desktopSearchBar
             Layout.fillWidth: true
             controller: desktop.controller
             theme: desktop.theme
         }
 
+        LocationPromptCard {
+            visible: !desktop.controller.hasLocation
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            theme: desktop.theme
+        }
+
         CurrentWeatherCard {
+            visible: desktop.controller.hasLocation
             Layout.fillWidth: true
             Layout.preferredHeight: 124
             controller: desktop.controller
@@ -42,12 +51,14 @@ Item {
         }
 
         MetricsRow {
+            visible: desktop.controller.hasLocation
             Layout.fillWidth: true
             controller: desktop.controller
             theme: desktop.theme
         }
 
         HourlyForecastCard {
+            visible: desktop.controller.hasLocation
             Layout.fillWidth: true
             Layout.preferredHeight: 84
             controller: desktop.controller
@@ -55,6 +66,7 @@ Item {
         }
 
         DailyForecastCard {
+            visible: desktop.controller.hasLocation
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: 144
