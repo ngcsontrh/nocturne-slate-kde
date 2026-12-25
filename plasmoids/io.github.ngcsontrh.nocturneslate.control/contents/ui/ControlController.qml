@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.plasma5support as Plasma5Support
+import org.kde.notificationmanager as NotificationManager
 
 /**
  * Controller shell for Nocturne Slate Control Center.
@@ -13,6 +14,30 @@ QtObject {
     property bool isLightTheme: false
     /** True while switching between Nocturne Slate Dark and Light global themes. */
     property bool themeSwitching: false
+
+    /** Native KDE NotificationManager settings object for Do Not Disturb control. */
+    readonly property NotificationManager.Settings notificationSettings: NotificationManager.Settings {
+        live: true
+    }
+
+    /** True while Do Not Disturb mode is active in KDE Plasma. */
+    readonly property bool dndActive: {
+        const until = notificationSettings.notificationsInhibitedUntil
+        return until !== undefined && !isNaN(until.getTime()) && until.getTime() > Date.now()
+    }
+
+    /** Toggles Do Not Disturb mode via KDE NotificationManager.Settings. */
+    function toggleDoNotDisturb() {
+        if (controller.dndActive) {
+            notificationSettings.notificationsInhibitedUntil = new Date(0)
+        } else {
+            // Inhibit for 1 year (matches Plasma's manual "Do Not Disturb" toggle behavior)
+            const farFuture = new Date()
+            farFuture.setFullYear(farFuture.getFullYear() + 1)
+            notificationSettings.notificationsInhibitedUntil = farFuture
+        }
+        notificationSettings.save()
+    }
 
     /** Internal map of pending command callbacks keyed by command string. */
     property var pendingCallbacks: ({})

@@ -56,7 +56,39 @@ PlasmoidItem {
                 ControlTile { theme: uiTheme; label: "Wi-Fi"; hasChevron: true }
                 ControlTile { theme: uiTheme; label: "Bluetooth"; hasChevron: true }
                 ControlTile { theme: uiTheme; label: "Display"; hasChevron: true }
-                ControlTile { theme: uiTheme; label: "Do Not Disturb" }
+                ControlTile {
+                    theme: uiTheme
+                    label: "Do Not Disturb"
+                    active: controlController.dndActive
+                    onToggled: controlController.toggleDoNotDisturb()
+
+                    Canvas {
+                        anchors.fill: parent
+                        property bool activeState: controlController.dndActive
+                        property bool lightMode: uiTheme.isLight
+                        onActiveStateChanged: requestPaint()
+                        onLightModeChanged: requestPaint()
+                        onPaint: {
+                            const ctx = getContext("2d")
+                            ctx.clearRect(0, 0, width, height)
+                            const c = activeState ? uiTheme.activeText.toString() : uiTheme.textPrimary.toString()
+                            ctx.strokeStyle = c
+                            ctx.lineWidth = 1.5
+                            ctx.lineCap = "round"
+                            ctx.lineJoin = "round"
+                            // Crescent moon
+                            ctx.beginPath()
+                            ctx.arc(11.5, 11, 6.2, 0.35 * Math.PI, 1.85 * Math.PI, false)
+                            ctx.arc(14.0, 9.2, 5.2, 1.72 * Math.PI, 0.42 * Math.PI, true)
+                            ctx.stroke()
+                            // Diagonal slash
+                            ctx.beginPath()
+                            ctx.moveTo(4.5, 4.5)
+                            ctx.lineTo(17.5, 17.5)
+                            ctx.stroke()
+                        }
+                    }
+                }
                 ControlTile {
                     theme: uiTheme
                     label: uiTheme.isLight ? "Light mode" : "Dark mode"
