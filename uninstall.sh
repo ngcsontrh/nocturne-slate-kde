@@ -37,7 +37,7 @@ rm -f "$HOME/.local/share/konsole/NocturneSlateDark.profile"
 rm -f "$HOME/.local/share/konsole/NocturneSlateLight.colorscheme"
 rm -f "$HOME/.local/share/konsole/NocturneSlateLight.profile"
 
-echo "[3/5] Removing Plasma Styles, Plasmoids & Global Themes..."
+echo "[3/5] Removing Plasma Styles & Global Themes..."
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass"
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass-dark"
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass-light"

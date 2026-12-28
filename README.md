@@ -2,7 +2,7 @@
 
 A translucent **Dark** (smoked slate) and **Light** (frosted slate) theme with adaptive cyan/teal accents for KDE Plasma 6.
 
-It uses native **Breeze** for Qt apps so dark/light switching stays in sync with zero extra style engines, while Plasma panels, window decorations, Konsole, and both companion widgets share a frosted slate look that adapts automatically to your active color scheme.
+It uses native **Breeze** for Qt apps so dark/light switching stays in sync with zero extra style engines, while Plasma panels, window decorations, and Konsole share a frosted slate look that adapts automatically to your active color scheme.
 
 ![Nocturne Slate Dark Preview](docs/preview-dark.png)
 
@@ -12,8 +12,6 @@ It uses native **Breeze** for Qt apps so dark/light switching stays in sync with
 
 - **Global Themes (Dark & Light)** — Color schemes, Plasma styles, and window decoration defaults
 - **Window Decoration** — Frosted titlebars, borders, and subtle shadows that follow your dark/light palette
-- **Nocturne Slate Calendar** — Stacked taskbar clock with a collapsible calendar popup on panels, and an always-expanded clock + calendar card on the desktop
-- **Nocturne Slate Weather** — Live weather powered by [Open-Meteo](https://open-meteo.com/) (no API key required) with global city search, hourly and 5-day forecasts, `°C`/`°F` toggle, and an always-expanded desktop layout
 - **Konsole Profiles** — Matching Dark and Light profiles with blurred translucent backgrounds
 
 ## Install
@@ -59,13 +57,6 @@ plasma-apply-lookandfeel -a io.github.ngcsontrh.nocturneslate.light  # Light
 ```
 
 Or open **System Settings → Colors & Themes → Global Theme** and select **Nocturne Slate Dark** or **Nocturne Slate Light**. Leave **Desktop and window layout** unchecked to keep your existing panels and widgets.
-
-### Add Widgets
-
-Right-click your panel or desktop → **Add or Manage Widgets…** and drag **Nocturne Slate Calendar** or **Nocturne Slate Weather**:
-
-- **On a panel (taskbar):** Appears as a compact icon/clock and opens a popup when clicked.
-- **On the desktop:** Displays the full always-expanded card view at matching `340×500` proportions.
 
 ### Optional Extras
 

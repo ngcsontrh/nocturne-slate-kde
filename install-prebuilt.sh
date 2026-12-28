@@ -30,8 +30,8 @@ cp -f "$ROOT_DIR/konsole/NocturneSlateDark.profile" "$HOME/.local/share/konsole/
 cp -f "$ROOT_DIR/konsole/NocturneSlateLight.colorscheme" "$HOME/.local/share/konsole/"
 cp -f "$ROOT_DIR/konsole/NocturneSlateLight.profile" "$HOME/.local/share/konsole/"
 
-echo "[3/4] Installing Plasma Styles, Plasmoids & Global Themes..."
-mkdir -p "$HOME/.local/share/plasma/desktoptheme" "$HOME/.local/share/plasma/look-and-feel" "$HOME/.local/share/plasma/plasmoids"
+echo "[3/4] Installing Plasma Styles & Global Themes..."
+mkdir -p "$HOME/.local/share/plasma/desktoptheme" "$HOME/.local/share/plasma/look-and-feel"
 rm -rf "$HOME/.local/share/plasma/desktoptheme/nocturne-glass" \
        "$HOME/.local/share/plasma/desktoptheme/nocturne-glass-dark" \
        "$HOME/.local/share/plasma/desktoptheme/nocturne-glass-light" \
@@ -54,9 +54,6 @@ cp -r "$ROOT_DIR/plasma-style/nocturne-slate-dark" "$HOME/.local/share/plasma/de
 cp -r "$ROOT_DIR/plasma-style/nocturne-slate-light" "$HOME/.local/share/plasma/desktoptheme/"
 cp -r "$ROOT_DIR/look-and-feel/io.github.ngcsontrh.nocturneslate.dark" "$HOME/.local/share/plasma/look-and-feel/"
 cp -r "$ROOT_DIR/look-and-feel/io.github.ngcsontrh.nocturneslate.light" "$HOME/.local/share/plasma/look-and-feel/"
-cp -r "$ROOT_DIR/plasmoids/io.github.ngcsontrh.nocturneslate.calendar" "$HOME/.local/share/plasma/plasmoids/"
-cp -r "$ROOT_DIR/plasmoids/io.github.ngcsontrh.nocturneslate.weather" "$HOME/.local/share/plasma/plasmoids/"
-cp -r "$ROOT_DIR/plasmoids/io.github.ngcsontrh.nocturneslate.notifications" "$HOME/.local/share/plasma/plasmoids/"
 
 if command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
