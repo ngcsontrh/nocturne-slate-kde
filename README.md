@@ -4,10 +4,6 @@ A translucent **Dark** (smoked slate) and **Light** (frosted slate) theme with a
 
 It uses native **Breeze** for Qt apps so dark/light switching stays in sync with zero extra style engines, while Plasma panels, window decorations, and Konsole share a frosted slate look that adapts automatically to your active color scheme.
 
-![Nocturne Slate Dark Preview](docs/preview-dark.png)
-
-![Nocturne Slate Light Preview](docs/preview-light.png)
-
 ## What's Included
 
 - **Global Themes (Dark & Light)** — Color schemes, Plasma styles, and window decoration defaults

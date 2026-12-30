@@ -11,7 +11,7 @@ look-and-feel/       Global Theme packages (io.github.ngcsontrh.nocturneslate.{d
 kdecoration/         C++20 KDecoration3 window decoration plugin + CMakeLists.txt
 prebuilt/            Prebuilt linux-x86_64 KDecoration3 binary
 konsole/             Konsole .colorscheme and .profile files
-docs/                Developer documentation (DEVELOPMENT.md) & README preview images
+docs/                Developer documentation (DEVELOPMENT.md)
 install.sh           Source build & local ~/.local installer
 install-prebuilt.sh  Prebuilt binary & local ~/.local installer
 uninstall.sh         Local uninstaller (supports --reset)
